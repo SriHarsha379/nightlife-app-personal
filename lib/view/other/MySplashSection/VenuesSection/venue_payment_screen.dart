@@ -210,6 +210,169 @@ class _CompletePayment2State extends State<CompletePayment2>
     final String vendorId = venueData['vendor_id'].toString();
     final String venueId = venueData['_id'].toString();
 
+
+
+    final size = MediaQuery.of(context).size;
+    final themeProvider = Provider.of<ThemeProvider>(context);
+    final isDark = themeProvider.isDarkMode;
+
+    return Scaffold(
+      backgroundColor: AppColor.primaryColor(context),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios_new_rounded, color: AppColor.secondryColor(context)),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+      body: Center(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: size.width * 8 / 100),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: size.width * 30 / 100,
+                height: size.width * 30 / 100,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFFFF1E8E).withOpacity(0.1),
+                  border: Border.all(color: const Color(0xFFFF1E8E).withOpacity(0.3), width: 1.5),
+                ),
+                child: Icon(
+                  Icons.rocket_launch_rounded,
+                  size: size.width * 14 / 100,
+                  color: const Color(0xFFFF1E8E),
+                ),
+              ),
+              SizedBox(height: size.height * 3 / 100),
+              Text(
+                'COMING SOON',
+                style: TextStyle(
+                  color: const Color(0xFFFF1E8E),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w900,
+                  fontFamily: AppFont.fontFamily,
+                  letterSpacing: 4,
+                ),
+              ),
+              SizedBox(height: size.height * 1.5 / 100),
+              Text(
+                'Online Booking &
+Payments',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppColor.secondryColor(context),
+                  fontSize: 28,
+                  fontWeight: FontWeight.w900,
+                  fontFamily: AppFont.fontFamily,
+                  height: 1.2,
+                ),
+              ),
+              SizedBox(height: size.height * 2 / 100),
+              Text(
+                'We are working hard to bring you a seamless booking experience. Stay tuned!',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppColor.secondryColor(context).withOpacity(0.5),
+                  fontSize: 14,
+                  fontFamily: AppFont.fontFamily,
+                  height: 1.6,
+                ),
+              ),
+              SizedBox(height: size.height * 4 / 100),
+              GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.symmetric(vertical: size.height * 2 / 100),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFFF1E8E), Color(0xFF9B1FFF)],
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    'Go Back',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: AppFont.fontFamily,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    // Original code below (disabled)
+    /*    return Scaffold(
+      backgroundColor: AppColor.primaryColor(context),
+      appBar: AppBar(
+        backgroundColor: AppColor.primaryColor(context),
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: AppColor.secondryColor(context)),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Text(
+          'Booking',
+          style: TextStyle(color: AppColor.secondryColor(context), fontFamily: AppFont.fontFamily),
+        ),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.access_time_rounded, size: 64, color: const Color(0xFFFF1E8E)),
+            SizedBox(height: 20),
+            Text(
+              'Coming Soon',
+              style: TextStyle(
+                color: AppColor.secondryColor(context),
+                fontSize: 28,
+                fontWeight: FontWeight.w900,
+                fontFamily: AppFont.fontFamily,
+              ),
+            ),
+            SizedBox(height: 12),
+            Text(
+              'Online booking & payments\nwill be available soon!',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColor.secondryColor(context).withOpacity(0.6),
+                fontSize: 15,
+                fontFamily: AppFont.fontFamily,
+              ),
+            ),
+            SizedBox(height: 30),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFF1E8E).withOpacity(0.15),
+                borderRadius: BorderRadius.circular(30),
+                border: Border.all(color: const Color(0xFFFF1E8E).withOpacity(0.4)),
+              ),
+              child: Text(
+                '🚀  Stay Tuned!',
+                style: TextStyle(
+                  color: const Color(0xFFFF1E8E),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: AppFont.fontFamily,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    // ignore: dead_code
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
@@ -1227,3 +1390,4 @@ class _CompletePayment2State extends State<CompletePayment2>
     );
   }
 }
+    */
