@@ -433,6 +433,10 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
     final hasAssignedTicket = ticketsMap.isNotEmpty;
     // ✅ Point 16 fix — ticketing link from admin
     final ticketingLink = _str(eventDetails['ticketing_link']);
+    // ✅ Point 11 — Recurring event info
+    final isRecurring = eventDetails['is_recurring'] == true;
+    final recurrenceFrequency = _str(eventDetails['recurrence_frequency']);
+    final recurrenceDays = (eventDetails['recurrence_days'] as List<dynamic>? ?? []).map((d) => d.toString()).toList();
 
     final themeProvider = Provider.of<ThemeProvider>(context);
     bool isDark = themeProvider.isDarkMode;
@@ -850,15 +854,40 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
                                                 'event_date'] ??
                                                     "";
 
-                                            return Text(
-                                              formatDateWithSuffix(eventDate),
-                                              style: TextStyle(
-                                                  fontSize: 15,
-                                                  fontFamily:
-                                                  AppFont.fontFamily,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: AppColor.secondryColor(
-                                                      context)),
+                                            return Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  formatDateWithSuffix(eventDate),
+                                                  style: TextStyle(
+                                                      fontSize: 15,
+                                                      fontFamily: AppFont.fontFamily,
+                                                      fontWeight: FontWeight.w500,
+                                                      color: AppColor.secondryColor(context)),
+                                                ),
+                                                // ✅ Point 11 — Recurring badge
+                                                if (isRecurring) ...[
+                                                  const SizedBox(height: 4),
+                                                  Container(
+                                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                                    decoration: BoxDecoration(
+                                                      color: const Color(0xFF9B1FFF).withOpacity(0.15),
+                                                      borderRadius: BorderRadius.circular(20),
+                                                      border: Border.all(color: const Color(0xFF9B1FFF).withOpacity(0.4)),
+                                                    ),
+                                                    child: Text(
+                                                      recurrenceDays.isNotEmpty
+                                                          ? '🔄 Every ${recurrenceDays.join(', ')}'
+                                                          : '🔄 ${recurrenceFrequency.isNotEmpty ? recurrenceFrequency[0].toUpperCase() + recurrenceFrequency.substring(1) : 'Recurring'}',
+                                                      style: const TextStyle(
+                                                        color: Color(0xFF9B1FFF),
+                                                        fontSize: 11,
+                                                        fontWeight: FontWeight.w700,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ],
                                             );
                                           },
                                         ),
