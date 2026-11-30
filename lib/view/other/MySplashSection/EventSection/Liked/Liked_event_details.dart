@@ -1644,7 +1644,7 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
                                                           ],
                                                         ),
                                                         GestureDetector(
-                                                          onTap: () {
+                                                          onTap: () async {
                                                             if (isEnded) {
                                                               SnackBarToastMessage
                                                                   .info(context,

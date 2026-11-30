@@ -432,6 +432,7 @@ class HomeWidget {
                       color: Colors.white,
                       fontSize: 11,
                       fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
               ],
