@@ -243,6 +243,32 @@ class _ReferAFriendState extends State<ReferAFriend> {
                   ),
                 ),
               ),
+              SizedBox(height: size.height * 1.5 / 100),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: size.width * 4 / 100, vertical: size.height * 0.8 / 100),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFF1E8E).withOpacity(0.15),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: const Color(0xFFFF1E8E).withOpacity(0.4)),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.access_time_rounded, color: const Color(0xFFFF1E8E), size: 14),
+                    SizedBox(width: size.width * 1 / 100),
+                    Text(
+                      "Rewards — Coming Soon",
+                      style: TextStyle(
+                        color: const Color(0xFFFF1E8E),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        fontFamily: AppFont.fontFamily,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               SizedBox(height: size.height * 3 / 100),
               Container(
                 width: size.width * 0.88,
