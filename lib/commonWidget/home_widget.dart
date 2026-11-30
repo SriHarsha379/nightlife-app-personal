@@ -325,18 +325,45 @@ class HomeWidget {
                 fit: StackFit.expand,
                 children: [
                   _adImage(image: image),
+                  // Bottom gradient overlay
                   Container(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Colors.black.withValues(alpha: 0.10),
+                          Colors.black.withValues(alpha: 0.15),
                           Colors.transparent,
                           Colors.transparent,
-                          Colors.black.withValues(alpha: 0.08),
+                          Colors.black.withValues(alpha: 0.65),
                         ],
                       ),
+                    ),
+                  ),
+                  // Bottom sponsored label
+                  Positioned(
+                    bottom: 16,
+                    left: 16,
+                    right: 16,
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFF1E8E).withValues(alpha: 0.9),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Text(
+                            'Sponsored',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.3,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -349,41 +376,40 @@ class HomeWidget {
             right: 14,
             child: Row(
               children: [
+                // ✅ Redesigned AD badge — matches app pink theme
                 Container(
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF5F2A8B).withValues(alpha: 0.95),
-                    borderRadius: BorderRadius.circular(14),
+                    color: Colors.black.withValues(alpha: 0.55),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.3), width: 0.5),
                   ),
                   child: const Text(
                     'AD',
                     style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 11,
+                      color: Colors.white70,
+                      fontSize: 10,
                       fontWeight: FontWeight.w600,
+                      letterSpacing: 1,
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
+                const Spacer(),
+                // ✅ Thin elegant progress bar
+                SizedBox(
+                  width: 80,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(20),
                     child: Container(
-                      height: 5,
-                      color: Colors.white.withValues(alpha: 0.35),
+                      height: 2.5,
+                      color: Colors.white.withValues(alpha: 0.2),
                       child: Align(
                         alignment: Alignment.centerLeft,
                         child: FractionallySizedBox(
                           widthFactor: clampedProgress,
                           child: Container(
                             decoration: const BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  Color(0xFFFF3BC1),
-                                  Color(0xFF28A7FF),
-                                ],
-                              ),
+                              color: Colors.white,
                             ),
                           ),
                         ),
@@ -392,12 +418,20 @@ class HomeWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  '${secondsRemaining.clamp(0, 5)} Sec',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
+                // ✅ Skip button instead of "X Sec" text
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.55),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.3), width: 0.5),
+                  ),
+                  child: Text(
+                    secondsRemaining > 0 ? '${secondsRemaining.clamp(0, 5)}s' : 'Skip ✕',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
                   ),
                 ),
               ],
