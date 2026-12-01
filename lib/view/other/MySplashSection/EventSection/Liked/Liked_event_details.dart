@@ -434,7 +434,7 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
     // ✅ Point 16 fix — ticketing link from admin
     final ticketingLink = _str(eventDetails['ticketing_link']);
     // ✅ Point 11 — Recurring event info
-    final isRecurring = eventDetails['is_recurring'] == true;
+    final isRecurring = eventDetails['is_recurring'] == true || eventDetails['is_recurring'] == 'true' || eventDetails['is_recurring'] == 1;
     final recurrenceFrequency = _str(eventDetails['recurrence_frequency']);
     final recurrenceDays = (eventDetails['recurrence_days'] as List<dynamic>? ?? []).map((d) => d.toString()).toList();
 

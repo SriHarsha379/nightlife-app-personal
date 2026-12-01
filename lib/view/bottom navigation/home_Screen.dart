@@ -47,6 +47,9 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   CardSwiperController cardController = CardSwiperController();
+  int _membersSwiperKey = 0;
+  int _eventsSwiperKey = 0;
+  int _venuesSwiperKey = 0;
   final CardSwiperController swipeControllerfollowGuardians =
   CardSwiperController();
   late final HomeController _homeController;
@@ -59,6 +62,7 @@ class _HomeState extends State<Home> {
     // Fetch initial data
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _homeController.refreshAllData(context);
+      setState(() { _membersSwiperKey++; _eventsSwiperKey++; _venuesSwiperKey++; });
       // Real polls (poll/active) — replaces the old hardcoded samplePolls
       // list so the "only repeat if not participated" trigger has real
       // already_voted data to filter on.
@@ -1601,6 +1605,7 @@ class _HomeState extends State<Home> {
                           key: ValueKey(
                               "members_tab_${membersTabVersion}_$selectedId"),
                           child: CardSwiper(
+                            key: ValueKey(_membersSwiperKey),
                             controller: membersSwiperController,
                             padding: EdgeInsets.zero,
                             onSwipe: _onSwipeMembers,
@@ -1734,6 +1739,12 @@ class _HomeState extends State<Home> {
                                       memberId:
                                       (member['_id'] ?? '')
                                           .toString(),
+                                      compatibilityScore: member['compatibility_score'] != null
+                                          ? (member['compatibility_score'] as num).toInt()
+                                          : null,
+                                      musicGenres: member['music_genres'] != null
+                                          ? List<String>.from(member['music_genres'])
+                                          : null,
                                       onDetailResult:
                                       _handleMemberDetailResult,
                                     ),
@@ -1800,6 +1811,7 @@ class _HomeState extends State<Home> {
                           key: ValueKey(
                               "events_tab_${eventTabVersion}_$selectedId"),
                           child: CardSwiper(
+                            key: ValueKey(_eventsSwiperKey),
                             controller: eventsSwiperController,
                             padding: EdgeInsets.zero,
                             onSwipe: _onSwipeEvents,
@@ -2025,6 +2037,7 @@ class _HomeState extends State<Home> {
                           key: ValueKey(
                               "venues_tab_${venusTabVersion}_$selectedId"),
                           child: CardSwiper(
+                            key: ValueKey(_venuesSwiperKey),
                             controller: venuesSwiperController,
                             padding: EdgeInsets.zero,
                             onSwipe: _onSwipeVenues,

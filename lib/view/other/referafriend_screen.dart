@@ -186,300 +186,96 @@ class _ReferAFriendState extends State<ReferAFriend> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final userController = Provider.of<UserController>(context);
-    referralCode = userController.getDisplayReferralCode;
-
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    final isDark = themeProvider.isDarkMode;
-
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-        statusBarBrightness: isDark ? Brightness.dark : Brightness.light, // iOS
+    return Scaffold(
+      backgroundColor: const Color(0xFF0A0A0F),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+          onPressed: () => Navigator.pop(context),
+        ),
       ),
-      child: Scaffold(
-        backgroundColor: AppColor.primaryColor(context),
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              SizedBox(height: size.height * 6 / 100),
-              SizedBox(
-                width: size.width * 0.9,
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Image.asset(
-                        AppImage.backarrow,
-                        width: size.width * 5 / 100,
-                        height: size.width * 5 / 100,
-                        color: AppColor.secondryColor(context),
-                      ),
+      body: Stack(
+        children: [
+          // Background gradient blobs
+          Positioned(top: -80, right: -80,
+            child: Container(width: 250, height: 250,
+              decoration: BoxDecoration(shape: BoxShape.circle,
+                gradient: RadialGradient(colors: [const Color(0xFFFF1E8E).withOpacity(0.15), Colors.transparent])))),
+          Positioned(bottom: -60, left: -60,
+            child: Container(width: 200, height: 200,
+              decoration: BoxDecoration(shape: BoxShape.circle,
+                gradient: RadialGradient(colors: [const Color(0xFF9B1FFF).withOpacity(0.15), Colors.transparent])))),
+          // Content
+          Center(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: size.width * 8 / 100),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // Icon with glow
+                  Container(
+                    width: size.width * 32 / 100,
+                    height: size.width * 32 / 100,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft, end: Alignment.bottomRight,
+                        colors: [const Color(0xFFFF1E8E).withOpacity(0.2), const Color(0xFF9B1FFF).withOpacity(0.2)]),
+                      border: Border.all(color: const Color(0xFFFF1E8E).withOpacity(0.4), width: 1.5),
+                      boxShadow: [BoxShadow(color: const Color(0xFFFF1E8E).withOpacity(0.2), blurRadius: 30, spreadRadius: 5)],
                     ),
-                    SizedBox(width: size.width * 2 / 100),
-                    Text(
-                      "Refer a Friend",
-                      style: TextStyle(
-                        color: AppColor.secondryColor(context),
-                        fontSize: 20,
-                        fontWeight: FontWeight.w500,
-                        fontFamily: AppFont.fontFamily,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: size.height * 2.5 / 100),
-              Center(
-                child: Text(
-                  "Refer a Friend and Get Exclusive Discount Vouchers\neach on in app purchases!",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColor.secondryColor(context),
-                    fontSize: 12,
-                    fontFamily: AppFont.fontFamily,
-                    fontWeight: FontWeight.w400,
+                    child: Icon(Icons.rocket_launch_rounded, size: size.width * 14 / 100, color: const Color(0xFFFF1E8E)),
                   ),
-                ),
-              ),
-              SizedBox(height: size.height * 1.5 / 100),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: size.width * 4 / 100, vertical: size.height * 0.8 / 100),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFF1E8E).withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFFF1E8E).withOpacity(0.4)),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.access_time_rounded, color: const Color(0xFFFF1E8E), size: 14),
-                    SizedBox(width: size.width * 1 / 100),
-                    Text(
-                      "Rewards — Coming Soon",
-                      style: TextStyle(
-                        color: const Color(0xFFFF1E8E),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        fontFamily: AppFont.fontFamily,
-                        letterSpacing: 0.5,
-                      ),
+                  SizedBox(height: size.height * 3 / 100),
+                  // Coming Soon pill
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: const Color(0xFFFF1E8E).withOpacity(0.5)),
+                      color: const Color(0xFFFF1E8E).withOpacity(0.1),
                     ),
-                  ],
-                ),
-              ),
-              SizedBox(height: size.height * 3 / 100),
-              Container(
-                width: size.width * 0.88,
-                padding: EdgeInsets.all(size.width * 3 / 100),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? const Color.fromARGB(255, 36, 29, 36)
-                      : Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Column(
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _circleIcon(size, AppImage.inviteIcon),
-                        SizedBox(width: size.width * 3 / 100),
-                        Expanded(
-                          child: Text(
-                            "Invite your friend to install the app\nvia link or ask to add code during\nsignup",
-                            style: TextStyle(
-                              color: AppColor.secondryColor(context),
-                              fontSize: 14,
-                              height: 1,
-                              fontFamily: AppFont.fontFamily,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: size.height * 1 / 100),
-                    Row(
-                      children: [
-                        SizedBox(
-                          width: size.width * 0.14,
-                          child: Center(
-                            child: Column(
-                              children: List.generate(
-                                3,
-                                (index) => Container(
-                                  margin:
-                                      const EdgeInsets.symmetric(vertical: 1),
-                                  width: 2,
-                                  height: 4,
-                                  decoration: BoxDecoration(
-                                    color: Colors.grey.withValues(alpha: 0.5),
-                                    borderRadius: BorderRadius.circular(2),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _circleIcon(size, AppImage.giftnewIcon),
-                        SizedBox(width: size.width * 3 / 100),
-                        Expanded(
-                          child: RichText(
-                            text: TextSpan(
-                              style: TextStyle(
-                                fontSize: 13,
-                                height: 1.2,
-                                fontFamily: AppFont.fontFamily,
-                                color: AppColor.secondryColor(context),
-                              ),
-                              children: const [
-                                TextSpan(
-                                  text:
-                                      "When your friend signup's you will get\n",
-                                ),
-                                TextSpan(
-                                  text: "Exclusive Discount Coupons for each!",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: size.height * 3.5 / 100),
-              Container(
-                width: size.width * 0.85,
-                padding: EdgeInsets.symmetric(
-                  horizontal: size.width * 5 / 100,
-                  vertical: size.height * 3.5 / 100,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColor.secondryColor(context),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            "Your referral code",
-                            style: TextStyle(
-                              color: AppColor.buttonColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                          SizedBox(height: size.height * 0.3 / 100),
-                          Text(
-                            referralCode.isEmpty ? "" : referralCode,
-                            style: TextStyle(
-                              color: AppColor.primaryColor(context),
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      height: size.height * 0.05,
-                      width: 1,
-                      color: Colors.grey.withValues(alpha: 0.5),
-                    ),
-                    SizedBox(width: size.width * 3 / 100),
-                    GestureDetector(
-                      onTap: _copyReferralCode,
-                      child: Column(
-                        children: [
-                          Text(
-                            "Copy",
-                            style: TextStyle(
-                              color: AppColor.buttonColor,
-                              fontSize: size.width * 0.038,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            "Code",
-                            style: TextStyle(
-                              color: AppColor.buttonColor,
-                              fontSize: size.width * 0.038,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(width: size.width * 2 / 100),
-                    GestureDetector(
-                      onTap: _copyReferralCode,
-                      child: Icon(
-                        Icons.copy,
-                        color: AppColor.primaryColor(context),
-                        size: size.width * 0.06,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: size.height * 32 / 100),
-              GestureDetector(
-                onTap: _openShareBottomSheet,
-                child: Container(
-                  width: size.width * 0.88,
-                  height: size.height * 6 / 100,
-                  decoration: BoxDecoration(
-                    color: AppColor.buttonColor,
-                    borderRadius: BorderRadius.circular(50),
+                    child: const Text('✦  COMING SOON  ✦',
+                      style: TextStyle(color: Color(0xFFFF1E8E), fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 3)),
                   ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    "Invite a Friend",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: size.width * 0.042,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: AppFont.fontFamily,
+                  SizedBox(height: size.height * 2 / 100),
+                  // Title
+                  const Text('Rewards & Referrals', textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w900, height: 1.1,
+                      shadows: [Shadow(color: Color(0xFFFF1E8E), blurRadius: 20)])),
+                  SizedBox(height: size.height * 2 / 100),
+                  // Divider
+                  Container(height: 1, width: 60,
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(colors: [Color(0xFFFF1E8E), Color(0xFF9B1FFF)]))),
+                  SizedBox(height: size.height * 2 / 100),
+                  // Description
+                  Text('Refer your friends & earn exclusive rewards. Big things are coming, stay tuned!',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 15, height: 1.6)),
+                  SizedBox(height: size.height * 5 / 100),
+                  // Go Back button
+                  GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.symmetric(vertical: size.height * 2 / 100),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(colors: [Color(0xFFFF1E8E), Color(0xFF9B1FFF)]),
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [BoxShadow(color: const Color(0xFFFF1E8E).withOpacity(0.3), blurRadius: 20, offset: const Offset(0, 8))],
+                      ),
+                      child: const Text('Go Back', textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
                     ),
                   ),
-                ),
+                ],
               ),
-              SizedBox(height: size.height * 3 / 100),
-            ],
+            ),
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _circleIcon(Size size, String icon) {
-    return Container(
-      width: size.width * 14 / 100,
-      height: size.width * 14 / 100,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: AppColor.secondryColor(context),
-      ),
-      child: Center(
-        child: Image.asset(
-          icon,
-          width: size.width * 8 / 100,
-          height: size.width * 8 / 100,
-        ),
+        ],
       ),
     );
   }
