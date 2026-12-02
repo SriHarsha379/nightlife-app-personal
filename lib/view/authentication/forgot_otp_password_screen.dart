@@ -12,6 +12,7 @@ import '../../utilities/app_validation.dart';
 import '../../utilities/app_image.dart';
 import '../../utilities/app_text_field.dart';
 import 'forgot_otp_verify_screen.dart';
+import '../../utilities/firebase_otp_service.dart';
 
 class ForgotPassword extends StatefulWidget {
   static String routeName = './ForgotPassword';
@@ -62,11 +63,34 @@ class _ForgotPasswordState extends State<ForgotPassword> {
       if (!Validation.isMobilValid(context, input)) return;
     }
 
+    if (!isEmail) {
+      // ✅ Use Firebase Phone Auth for phone OTP
+      FirebaseOtpService.reset();
+      await FirebaseOtpService.sendOtp(
+        phoneNumber: input,
+        context: context,
+        onError: (err) {
+          if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+        },
+        onCodeSent: () {
+          if (!mounted) return;
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => ForgotOtpverify(isEmail: false, identifier: input),
+            ),
+          );
+        },
+      );
+      return;
+    }
+
+    // Email OTP via backend
     final apiProvider = Provider.of<PostApiProvider>(context, listen: false);
     final res = await apiProvider.forgotPasswordApiCalling(
       context,
-      email: isEmail ? input : null,
-      phoneNumber: isEmail ? null : input,
+      email: input,
+      phoneNumber: null,
     );
 
     if (!mounted) return;
@@ -74,10 +98,7 @@ class _ForgotPasswordState extends State<ForgotPassword> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => ForgotOtpverify(
-            isEmail: isEmail,
-            identifier: input,
-          ),
+          builder: (_) => ForgotOtpverify(isEmail: true, identifier: input),
         ),
       );
     }

@@ -15,6 +15,7 @@ import '../../../utilities/app_snack_bar_toast_message.dart';
 import '../../../utilities/app_validation.dart';
 import '../../provider/darkmode_provider.dart';
 import '../../provider/post_api_provider.dart';
+import '../../utilities/firebase_otp_service.dart';
 import '../../utilities/app_image.dart';
 import 'create_new_password.dart';
 
@@ -106,12 +107,33 @@ class _ForgotOtpverifyState extends State<ForgotOtpverify> {
     if (!Validation.isOtpLength(context, otp,
         minLength: widget.isEmail ? 4 : 6)) return;
 
+    if (!widget.isEmail) {
+      // ✅ Firebase Phone OTP verification
+      final verified = await FirebaseOtpService.verifyOtp(
+        otp: otp,
+        phoneNumber: widget.identifier,
+        onError: (err) {
+          if (mounted) SnackBarToastMessage.error(context, err);
+          setState(() { _retryCount++; });
+        },
+      );
+      if (!mounted) return;
+      if (verified) {
+        Navigator.push(context, PageTransition(
+          type: PageTransitionType.rightToLeftWithFade,
+          child: const CreateNewPasswordScreen(),
+          duration: const Duration(milliseconds: 600),
+        ));
+      }
+      return;
+    }
+
     final apiProvider = Provider.of<PostApiProvider>(context, listen: false);
     final res = await apiProvider.forgotOtpVerificationApiCalling(
       context,
       otp: otp,
-      email: widget.isEmail ? widget.identifier : null,
-      phoneNumber: widget.isEmail ? null : widget.identifier,
+      email: widget.identifier,
+      phoneNumber: null,
     );
 
     if (!mounted) return;
@@ -134,11 +156,22 @@ class _ForgotOtpverifyState extends State<ForgotOtpverify> {
   Future<void> _resendForgotOtp() async {
     if (!_canResend) return;
 
+    if (!widget.isEmail) {
+      // ✅ Firebase resend
+      await FirebaseOtpService.resendOtp(
+        phoneNumber: widget.identifier,
+        context: context,
+        onError: (err) { if (mounted) SnackBarToastMessage.error(context, err); },
+        onCodeSent: () { if (mounted) _startTimer(); },
+      );
+      return;
+    }
+
     final apiProvider = Provider.of<PostApiProvider>(context, listen: false);
     final res = await apiProvider.forgotResendotpApiCalling(
       context,
-      email: widget.isEmail ? widget.identifier : null,
-      phoneNumber: widget.isEmail ? null : widget.identifier,
+      email: widget.identifier,
+      phoneNumber: null,
     );
 
     if (!mounted) return;
