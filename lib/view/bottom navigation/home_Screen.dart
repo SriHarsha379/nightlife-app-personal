@@ -1656,6 +1656,7 @@ class _HomeState extends State<Home> {
                                         progress: _adProgress,
                                         secondsRemaining:
                                         _adSecondsRemaining,
+                                        videoUrl: member['ad_video'] != null ? '${AppConfigProvider.imageUrl}${member['ad_video']}' : null,
                                       ),
                                     )
                                         : HomeWidget.membersCard(
@@ -1860,6 +1861,7 @@ class _HomeState extends State<Home> {
                                         progress: _adProgress,
                                         secondsRemaining:
                                         _adSecondsRemaining,
+                                        videoUrl: event['ad_video'] != null ? '${AppConfigProvider.imageUrl}${event['ad_video']}' : null,
                                       ),
                                     )
                                         : HomeWidget.eventsCard(
@@ -2086,6 +2088,7 @@ class _HomeState extends State<Home> {
                                         progress: _adProgress,
                                         secondsRemaining:
                                         _adSecondsRemaining,
+                                        videoUrl: venue['ad_video'] != null ? '${AppConfigProvider.imageUrl}${venue['ad_video']}' : null,
                                       ),
                                     )
                                         : HomeWidget.venuesCard(

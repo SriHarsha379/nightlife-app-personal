@@ -1,3 +1,4 @@
+import 'package:video_player/video_player.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -285,6 +286,7 @@ class HomeWidget {
         Key? key,
         required double progress,
         required int secondsRemaining,
+        String? videoUrl,
       }) {
     final size = MediaQuery.of(context).size;
     final clampedProgress = progress.clamp(0.0, 1.0);
@@ -324,7 +326,9 @@ class HomeWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  _adImage(image: image),
+                  videoUrl != null && videoUrl.isNotEmpty
+                    ? _AdVideoPlayer(videoUrl: videoUrl)
+                    : _adImage(image: image),
                   // Bottom gradient overlay
                   Container(
                     decoration: BoxDecoration(
@@ -3937,3 +3941,51 @@ class _HeartBurstState extends State<_HeartBurst>
 //     );
 //   }
 // }
+
+class _AdVideoPlayer extends StatefulWidget {
+  final String videoUrl;
+  const _AdVideoPlayer({required this.videoUrl});
+
+  @override
+  State<_AdVideoPlayer> createState() => _AdVideoPlayerState();
+}
+
+class _AdVideoPlayerState extends State<_AdVideoPlayer> {
+  late VideoPlayerController _controller;
+  bool _initialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.videoUrl))
+      ..initialize().then((_) {
+        if (mounted) {
+          setState(() => _initialized = true);
+          _controller.setLooping(true);
+          _controller.setVolume(1.0);
+          _controller.play();
+        }
+      });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_initialized) {
+      return Container(color: Colors.black);
+    }
+    return FittedBox(
+      fit: BoxFit.cover,
+      child: SizedBox(
+        width: _controller.value.size.width,
+        height: _controller.value.size.height,
+        child: VideoPlayer(_controller),
+      ),
+    );
+  }
+}
