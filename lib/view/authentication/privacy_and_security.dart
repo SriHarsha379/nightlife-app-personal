@@ -74,88 +74,97 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
               ),
               SizedBox(height: size.height * 1 / 100),
 
-              // /// --- Visibility Section Heading ---
-              // Padding(
-              //   padding: const EdgeInsets.symmetric(horizontal: 17.0),
-              //   child: Text(
-              //     AppLanguage.visibilityText[language],
-              //     textAlign: TextAlign.left,
-              //     style: TextStyle(
-              //       fontFamily: AppFont.fontFamily,
-              //       fontSize: 18,
-              //       fontWeight: FontWeight.w700,
-              //       color: AppColor.secondryColor(context),
-              //     ),
-              //   ),
-              // ),
-
-              // /// --- Visibility Container ---
-              // Container(
-              //   padding: EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-              //   margin: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              //   decoration: BoxDecoration(
-              //     color: AppColor.notificationContainerColor(context),
-              //     borderRadius: BorderRadius.circular(8),
-              //     boxShadow: [
-              //       BoxShadow(
-              //         color: AppColor.primaryColor(context),
-              //         spreadRadius: 3,
-              //         blurRadius: 7,
-              //         offset: Offset(0, 1),
-              //       ),
-              //     ],
-              //   ),
-              //   child: Column(
-              //     mainAxisSize: MainAxisSize.min,
-              //     crossAxisAlignment: CrossAxisAlignment.start,
-              //     children: [
-              //       Row(
-              //         crossAxisAlignment: CrossAxisAlignment.center,
-              //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              //         children: [
-              //           Text(
-              //             AppLanguage.showMeonText[language],
-              //             style: TextStyle(
-              //               color: AppColor.secondryColor(context),
-              //               fontSize: 15,
-              //               fontFamily: AppFont.fontFamily,
-              //               fontWeight: FontWeight.w500,
-              //               height: 1.0,
-              //             ),
-              //           ),
-              //           Transform.scale(
-              //             scale: 0.80,
-              //             child: CupertinoSwitch(
-              //               value: visibilityController.myVisibility,
-              //               onChanged: visibilityController.isUpdating
-              //                   ? null
-              //                   : (value) async {
-              //                       await visibilityController
-              //                           .updateMyVisibility(
-              //                         context,
-              //                         value: value,
-              //                       );
-              //                     },
-              //               activeColor: AppColor.pinkColor,
-              //               thumbColor: Colors.white,
-              //               trackColor: AppColor.toggleColor(context),
-              //             ),
-              //           ),
-              //         ],
-              //       ),
-              //       Text(
-              //         AppLanguage.allowOthersText[language],
-              //         style: TextStyle(
-              //           color: AppColor.notificationtextColor(context),
-              //           fontSize: 14,
-              //           fontFamily: AppFont.fontFamily,
-              //           fontWeight: FontWeight.w400,
-              //           height: 0,
-              //         ),
-              //       ),
-              //     ],
-              //   ),
-              // ),
+              // ✅ FIX: audit #43 — Visibility section restored
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 17.0),
+                child: Text(
+                  AppLanguage.visibilityText[language],
+                  textAlign: TextAlign.left,
+                  style: TextStyle(
+                    fontFamily: AppFont.fontFamily,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: AppColor.secondryColor(context),
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                decoration: BoxDecoration(
+                  color: AppColor.notificationContainerColor(context),
+                  borderRadius: BorderRadius.circular(8),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColor.primaryColor(context),
+                      spreadRadius: 3,
+                      blurRadius: 7,
+                      offset: const Offset(0, 1),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          AppLanguage.showMeonText[language],
+                          style: TextStyle(
+                            color: AppColor.secondryColor(context),
+                            fontSize: 15,
+                            fontFamily: AppFont.fontFamily,
+                            fontWeight: FontWeight.w500,
+                            height: 1.0,
+                          ),
+                        ),
+                        Transform.scale(
+                          scale: 0.80,
+                          child: CupertinoSwitch(
+                            value: visibilityController.myVisibility,
+                            onChanged: visibilityController.isUpdating
+                                ? null
+                                : (value) async {
+                                    await visibilityController
+                                        .updateMyVisibility(
+                                      context,
+                                      value: value,
+                                    );
+                                  },
+                            activeColor: AppColor.pinkColor,
+                            thumbColor: Colors.white,
+                            trackColor: AppColor.toggleColor(context),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      AppLanguage.allowOthersText[language],
+                      style: TextStyle(
+                        color: AppColor.notificationtextColor(context),
+                        fontSize: 14,
+                        fontFamily: AppFont.fontFamily,
+                        fontWeight: FontWeight.w400,
+                        height: 0,
+                      ),
+                    ),
+                    // ✅ FIX: audit #43 — explain what visibility affects
+                    const SizedBox(height: 6),
+                    Text(
+                      "When off, your profile won't appear in member discovery or search results.",
+                      style: TextStyle(
+                        color: AppColor.notificationtextColor(context),
+                        fontSize: 12,
+                        fontFamily: AppFont.fontFamily,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
 
               Padding(
                 padding:

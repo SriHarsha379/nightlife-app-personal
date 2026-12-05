@@ -190,13 +190,29 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
     DateTime selected = eighteenYearsAgo;
 
     await showModalBottomSheet(
-      backgroundColor: AppColor.themeColor,
+      backgroundColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
       context: context,
       builder: (ctx) {
-        return SizedBox(
-          height: MediaQuery.of(context).size.height * 0.4,
+        return Container(
+          decoration: BoxDecoration(
+            color: AppColor.themeColor,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          height: MediaQuery.of(context).size.height * 0.42,
           child: Column(
             children: [
+              // Drag handle
+              Container(
+                margin: const EdgeInsets.only(top: 12, bottom: 4),
+                width: 40, height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -205,9 +221,11 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
                         style: TextStyle(color: Colors.white)),
                     onPressed: () => Navigator.pop(ctx),
                   ),
+                  const Text('Date of Birth',
+                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16)),
                   CupertinoButton(
                     child: const Text('Done',
-                        style: TextStyle(color: Colors.white)),
+                        style: TextStyle(color: AppColor.buttonColor, fontWeight: FontWeight.w700)),
                     onPressed: () {
                       setState(() {
                         _dobController.text =
@@ -246,36 +264,71 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
   void _showImagePicker() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColor.themeColor,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.photo_camera_outlined,
-                  color: Colors.white),
-              title:
-                  const Text('Camera', style: TextStyle(color: Colors.white)),
-              onTap: () async {
-                Navigator.pop(ctx);
-                final f = await ImagePicker().pickImage(
-                    source: ImageSource.camera, imageQuality: 90);
-                if (f != null && mounted) setState(() => profilePhoto = f);
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.photo_library_outlined,
-                  color: Colors.white),
-              title: const Text('Gallery',
-                  style: TextStyle(color: Colors.white)),
-              onTap: () async {
-                Navigator.pop(ctx);
-                final f = await ImagePicker().pickImage(
-                    source: ImageSource.gallery, imageQuality: 90);
-                if (f != null && mounted) setState(() => profilePhoto = f);
-              },
-            ),
-          ],
+      backgroundColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) => Container(
+        decoration: BoxDecoration(
+          color: AppColor.themeColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Drag handle
+              Container(
+                margin: const EdgeInsets.only(top: 12, bottom: 8),
+                width: 40, height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 8),
+                child: Text('Select Photo Source',
+                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
+              ),
+              const Divider(color: Colors.white12),
+              ListTile(
+                leading: Container(
+                  width: 40, height: 40,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(Icons.photo_camera_outlined, color: Colors.white, size: 20),
+                ),
+                title: const Text('Take a Photo', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                subtitle: const Text('Use your camera', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                onTap: () async {
+                  Navigator.pop(ctx);
+                  final f = await ImagePicker().pickImage(source: ImageSource.camera, imageQuality: 90);
+                  if (f != null && mounted) setState(() => profilePhoto = f);
+                },
+              ),
+              ListTile(
+                leading: Container(
+                  width: 40, height: 40,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(Icons.photo_library_outlined, color: Colors.white, size: 20),
+                ),
+                title: const Text('Choose from Gallery', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                subtitle: const Text('Select an existing photo', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                onTap: () async {
+                  Navigator.pop(ctx);
+                  final f = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 90);
+                  if (f != null && mounted) setState(() => profilePhoto = f);
+                },
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
         ),
       ),
     );
