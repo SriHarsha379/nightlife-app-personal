@@ -311,28 +311,72 @@ class _EditProfileState extends State<EditProfile> {
   void _showImagePickerSheet() {
     showModalBottomSheet(
       context: context,
+      backgroundColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
       builder: (sheetContext) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.photo_camera_outlined),
-                title: const Text('Camera'),
-                onTap: () async {
-                  Navigator.pop(sheetContext);
-                  await _pickProfileImage(ImageSource.camera);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.photo_library_outlined),
-                title: const Text('Gallery'),
-                onTap: () async {
-                  Navigator.pop(sheetContext);
-                  await _pickProfileImage(ImageSource.gallery);
-                },
-              ),
-            ],
+        return Container(
+          decoration: BoxDecoration(
+            color: AppColor.textfieldcontainercolor(context),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: 12, bottom: 8),
+                  width: 40, height: 4,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.3),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text('Select Photo Source',
+                    style: TextStyle(color: AppColor.secondryColor(context),
+                      fontSize: 16, fontWeight: FontWeight.w700)),
+                ),
+                const Divider(color: Colors.white12),
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
+                  leading: Container(
+                    width: 40, height: 40,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(Icons.photo_camera_outlined, color: Colors.white, size: 20),
+                  ),
+                  title: Text('Take a Photo', style: TextStyle(color: AppColor.secondryColor(context), fontWeight: FontWeight.w600)),
+                  subtitle: Text('Use your camera', style: TextStyle(color: AppColor.hinttextcolor(context), fontSize: 12)),
+                  onTap: () async {
+                    Navigator.pop(sheetContext);
+                    await _pickProfileImage(ImageSource.camera);
+                  },
+                ),
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
+                  leading: Container(
+                    width: 40, height: 40,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(Icons.photo_library_outlined, color: Colors.white, size: 20),
+                  ),
+                  title: Text('Choose from Gallery', style: TextStyle(color: AppColor.secondryColor(context), fontWeight: FontWeight.w600)),
+                  subtitle: Text('Select an existing photo', style: TextStyle(color: AppColor.hinttextcolor(context), fontSize: 12)),
+                  onTap: () async {
+                    Navigator.pop(sheetContext);
+                    await _pickProfileImage(ImageSource.gallery);
+                  },
+                ),
+                const SizedBox(height: 8),
+              ],
+            ),
           ),
         );
       },
@@ -1118,42 +1162,80 @@ class _EditProfileState extends State<EditProfile> {
                 ),
                 SizedBox(
                     height: MediaQuery.of(context).size.height * 1 / 100),
-                _buildFieldBox(
-                  context: context,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 0),
-                    child: DropdownButtonFormField<String>(
-                      value: genderOptions.contains(selectedGender)
-                          ? selectedGender
-                          : genderOptions.first,
-                      focusColor: Colors.transparent,
-                      dropdownColor:
-                      AppColor.textfieldcontainercolor(context),
-                      iconEnabledColor: AppColor.secondryColor(context),
-                      style: TextStyle(
-                        color: AppColor.secondryColor(context),
-                        fontFamily: AppFont.fontFamily,
-                        fontSize: 14,
+                GestureDetector(
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      backgroundColor: Colors.transparent,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
                       ),
-                      decoration: _profileFieldDecoration(
-                        context,
-                        hintText: AppLanguage.genderText[language],
-                      ),
-                      items: genderOptions
-                          .map(
-                            (item) => DropdownMenuItem<String>(
-                          value: item,
-                          child: Text(item),
+                      builder: (ctx) => Container(
+                        decoration: BoxDecoration(
+                          color: AppColor.textfieldcontainercolor(context),
+                          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
                         ),
-                      )
-                          .toList(),
-                      onChanged: (value) {
-                        if (value == null) return;
-                        setState(() {
-                          selectedGender = value;
-                        });
-                      },
+                        child: SafeArea(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                margin: const EdgeInsets.only(top: 12, bottom: 8),
+                                width: 40, height: 4,
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.3),
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                child: Text('Select Gender',
+                                  style: TextStyle(color: AppColor.secondryColor(context), fontSize: 16, fontWeight: FontWeight.w700)),
+                              ),
+                              const Divider(color: Colors.white12),
+                              ...genderOptions.map((g) => ListTile(
+                                contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
+                                title: Text(g, style: TextStyle(
+                                  color: AppColor.secondryColor(context),
+                                  fontSize: 16,
+                                  fontFamily: AppFont.fontFamily,
+                                  fontWeight: selectedGender == g ? FontWeight.w700 : FontWeight.w400,
+                                )),
+                                trailing: selectedGender == g
+                                    ? const Icon(Icons.check_circle_rounded, color: AppColor.buttonColor)
+                                    : null,
+                                onTap: () {
+                                  setState(() => selectedGender = g);
+                                  Navigator.pop(ctx);
+                                },
+                              )),
+                              const SizedBox(height: 8),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                  child: _buildFieldBox(
+                    context: context,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              selectedGender,
+                              style: TextStyle(
+                                color: AppColor.secondryColor(context),
+                                fontFamily: AppFont.fontFamily,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ),
+                          Icon(Icons.keyboard_arrow_down_rounded,
+                              color: AppColor.secondryColor(context)),
+                        ],
+                      ),
                     ),
                   ),
                 ),
