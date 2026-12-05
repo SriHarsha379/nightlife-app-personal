@@ -630,57 +630,108 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
     final List<String> genders = ['Male', 'Female', 'Other'];
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return DropdownButtonFormField<String>(
-      initialValue: selectedGender,
-      dropdownColor: AppColor.textFieldColor(context),
-      style: TextStyle(
-        color: AppColor.secondryColor(context),
-        fontFamily: AppFont.fontFamily,
-        fontSize: 15,
-      ),
-      icon: Icon(
-        Icons.keyboard_arrow_down_rounded,
-        color: AppColor.hinttextcolor(context),
-      ),
-      decoration: InputDecoration(
-        labelText: AppLanguage.selectGendertext[language],
-        labelStyle: TextStyle(
-          color: AppColor.hinttextcolor(context),
-          fontSize: 14,
-          fontFamily: AppFont.fontFamily,
-        ),
-        floatingLabelBehavior: FloatingLabelBehavior.always,
-        floatingLabelStyle: TextStyle(
-          color: AppColor.hinttextcolor(context),
-          fontSize: 12,
-          fontFamily: AppFont.fontFamily,
-          fontWeight: FontWeight.w600,
-        ),
-        filled: true,
-        fillColor: AppColor.textFieldColor(context),
-        counterText: '',
-        contentPadding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-        enabledBorder: OutlineInputBorder(
+    return GestureDetector(
+      onTap: () {
+        showModalBottomSheet(
+          context: context,
+          backgroundColor: Colors.transparent,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          builder: (ctx) => Container(
+            decoration: BoxDecoration(
+              color: AppColor.textFieldColor(context),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+            ),
+            child: SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 12, bottom: 8),
+                    width: 40, height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.3),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8),
+                    child: Text('Select Gender',
+                      style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
+                  ),
+                  const Divider(color: Colors.white12),
+                  ...genders.map((g) => ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
+                    title: Text(g, style: TextStyle(
+                      color: AppColor.secondryColor(context),
+                      fontSize: 16,
+                      fontFamily: AppFont.fontFamily,
+                      fontWeight: selectedGender == g ? FontWeight.w700 : FontWeight.w400,
+                    )),
+                    trailing: selectedGender == g
+                        ? const Icon(Icons.check_circle_rounded, color: AppColor.buttonColor)
+                        : null,
+                    onTap: () {
+                      setState(() => selectedGender = g);
+                      Navigator.pop(ctx);
+                    },
+                  )),
+                  const SizedBox(height: 8),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+        decoration: BoxDecoration(
+          color: AppColor.textFieldColor(context),
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-            color: isDark
-                ? AppColor.buttonColor.withValues(alpha: 0.4)
-                : AppColor.greyLightColor(context),
-            width: 1,
+          border: Border.all(
+            color: selectedGender != null
+                ? AppColor.buttonColor
+                : isDark
+                    ? AppColor.buttonColor.withValues(alpha: 0.4)
+                    : AppColor.greyLightColor(context),
+            width: selectedGender != null ? 1.5 : 1,
           ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(
-            color: AppColor.buttonColor,
-            width: 1.5,
-          ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppLanguage.selectGendertext[language],
+                    style: TextStyle(
+                      color: AppColor.hinttextcolor(context),
+                      fontSize: 12,
+                      fontFamily: AppFont.fontFamily,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    selectedGender ?? '',
+                    style: TextStyle(
+                      color: selectedGender != null
+                          ? AppColor.secondryColor(context)
+                          : Colors.transparent,
+                      fontSize: 15,
+                      fontFamily: AppFont.fontFamily,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.keyboard_arrow_down_rounded,
+                color: AppColor.hinttextcolor(context)),
+          ],
         ),
       ),
-      items: genders
-          .map((g) => DropdownMenuItem(value: g, child: Text(g)))
-          .toList(),
-      onChanged: (val) => setState(() => selectedGender = val),
     );
   }
 }
