@@ -1719,17 +1719,19 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
                                                       child: Text(
                                                         textAlign:
                                                         TextAlign.center,
-                                                        AppLanguage
-                                                            .secureYourspotText[
-                                                        language],
+                                                        // ✅ FIX: audit #27 — hide urgency text when ended
+                                                        isEnded
+                                                            ? 'This event has ended. Check back for future events.'
+                                                            : AppLanguage.secureYourspotText[language],
                                                         style: TextStyle(
                                                             fontSize: 14,
                                                             fontFamily: AppFont
                                                                 .fontFamily,
                                                             fontWeight:
                                                             FontWeight.w400,
-                                                            color:
-                                                            Colors.white),
+                                                            color: isEnded
+                                                                ? Colors.white60
+                                                                : Colors.white),
                                                       ),
                                                     ),
                                                   ),
@@ -1772,7 +1774,7 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
                                 height: 74.0 +
                                     16.0 +
                                     MediaQuery.of(context).padding.bottom +
-                                    24.0,
+                                    60.0,
                               ),
                             ],
                           ),
