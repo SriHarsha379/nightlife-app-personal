@@ -263,6 +263,45 @@ class _SignUpState extends State<SignUp> with TickerProviderStateMixin {
                       height: MediaQuery.of(context).size.height * 2 / 100,
                     ),
                     SizedBox(
+                      width: MediaQuery.of(context).size.width * 80 / 100,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Have an Invite Code ?",
+                            style: TextStyle(
+                                color: AppColor.secondryColor(context),
+                                fontWeight: FontWeight.w400,
+                                fontFamily: AppFont.fontFamily,
+                                fontSize: 12),
+                          ),
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width * 1 / 100,
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                PageTransition(
+                                  type: PageTransitionType.rightToLeftWithFade,
+                                  child: UseReferCodeScreen(),
+                                  duration: const Duration(milliseconds: 500),
+                                ),
+                              );
+                            },
+                            child: Text(
+                              "Enter Referral Code",
+                              style: const TextStyle(
+                                  color: AppColor.buttonColor,
+                                  fontWeight: FontWeight.w600,
+                                  fontFamily: AppFont.fontFamily,
+                                  fontSize: 13),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
                       height: MediaQuery.of(context).size.height * 1 / 100,
                     ),
                     SizedBox(

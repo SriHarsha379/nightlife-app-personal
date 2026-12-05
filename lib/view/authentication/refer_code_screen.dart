@@ -1,282 +1,179 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:night_life/view/other/profile_details.dart';
-import 'package:night_life/utilities/page_transition.dart';
-import 'package:provider/provider.dart';
+import '../../utilities/app_color.dart';
+import '../../utilities/app_font.dart';
 
-import '../../../../utilities/app_color.dart';
-import '../../../../utilities/app_font.dart';
-import '../../../../utilities/app_image.dart';
-import '../../provider/darkmode_provider.dart';
-import '../../utilities/app_constant.dart';
-import '../../utilities/app_validation.dart';
-
-class UseReferCodeScreen extends StatefulWidget {
+class UseReferCodeScreen extends StatelessWidget {
   static String routeName = "./UseReferCodeScreen";
-
   const UseReferCodeScreen({super.key});
-
-  @override
-  State<UseReferCodeScreen> createState() => _UseReferCodeScreenState();
-}
-
-class _UseReferCodeScreenState extends State<UseReferCodeScreen> {
-  TextEditingController referCodeController = TextEditingController();
-
-  void referCodeValidation() {
-    if (Validation.isFieldEmpty(context,
-        value: referCodeController.text, fieldName: "Refer Code")) return;
-    Navigator.push(
-      context,
-      PageTransition(
-        type: PageTransitionType.rightToLeftWithFade,
-        child: ProfileDetailsScreen(
-          screen: "refer",
-          refercode: referCodeController.text.toUpperCase(),
-        ),
-        duration: const Duration(milliseconds: 600),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    final isDark = themeProvider.isDarkMode;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle(
+      value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-        statusBarBrightness: isDark ? Brightness.dark : Brightness.light, // iOS
+        statusBarIconBrightness: Brightness.light,
       ),
       child: Scaffold(
         body: Container(
-          decoration: BoxDecoration(
-              gradient: AppColor.backgroundGradientcolor(context)),
-          width: size.width,
-          height: size.height,
-          child: SingleChildScrollView(
-            child: Column(
+          decoration: const BoxDecoration(
+            gradient: AppColor.backgroundGradientcolor1,
+          ),
+          child: SafeArea(
+            child: Stack(
               children: [
-                SizedBox(height: size.height * 5 / 100),
-                SizedBox(
-                  width: size.width * 90 / 100,
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.pop(context),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Image.asset(
-                            AppImage.backarrow,
-                            width: MediaQuery.of(context).size.width * 5 / 100,
-                            height:
-                                MediaQuery.of(context).size.height * 5 / 100,
-                            color: AppColor.secondryColor(context),
+                // Background blobs
+                Positioned(
+                  top: -60, left: -60,
+                  child: Container(
+                    width: size.width * 0.7,
+                    height: size.width * 0.7,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(colors: [
+                        const Color(0xFFFF1E8E).withOpacity(0.15),
+                        Colors.transparent,
+                      ]),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: -60, right: -60,
+                  child: Container(
+                    width: size.width * 0.6,
+                    height: size.width * 0.6,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(colors: [
+                        const Color(0xFF9B1FFF).withOpacity(0.15),
+                        Colors.transparent,
+                      ]),
+                    ),
+                  ),
+                ),
+                Column(
+                  children: [
+                    // Back button
+                    Padding(
+                      padding: EdgeInsets.only(
+                        top: size.height * 0.02,
+                        left: size.width * 0.04,
+                      ),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: GestureDetector(
+                          onTap: () => Navigator.pop(context),
+                          child: Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.08),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(Icons.arrow_back_ios,
+                                color: Colors.white, size: 18),
                           ),
                         ),
                       ),
-                      SizedBox(width: size.width * 2 / 100),
-                      Text(
-                        "Use Refer Code",
-                        style: TextStyle(
-                            color: AppColor.secondryColor(context),
-                            fontSize: 20,
-                            fontWeight: FontWeight.w500,
-                            fontFamily: AppFont.fontFamily),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: size.height * 5 / 100),
-
-                Text(
-                  "Enter a Refer Code shared by your friend to get\nexclusive gifts!",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppColor.secondryColor(context),
-                    fontWeight: FontWeight.w400,
-                    fontFamily: AppFont.fontFamily,
-                  ),
-                ),
-
-                SizedBox(height: size.height * 4 / 100),
-
-                // Icon Card
-                Container(
-                  width: size.width * 88 / 100,
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: AppColor.notificationContainerColor(context),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// 🔹 LEFT SIDE (ICONS + LINE)
-                      SizedBox(
-                        width: size.width * 12 / 100,
-                        child: Stack(
-                          alignment: Alignment.topCenter,
-                          children: [
-                            Positioned(
-                              top: size.width * 5 / 100,
-                              child: Image.asset(
-                                AppImage.Line,
-                                color: Colors.white,
-                                width: size.width * 12 / 100,
-                                height: size.width * 12 / 100,
-                              ),
-                            ),
-                            Column(
-                              children: [
-                                Container(
-                                  width: size.width * 12 / 100,
-                                  height: size.width * 12 / 100,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: AppColor.secondryColor(context),
-                                  ),
-                                  child: Center(
-                                    child: Image.asset(
-                                      AppImage.inviteIcon,
-                                      width: size.width * 7 / 100,
-                                      height: size.width * 7 / 100,
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(height: size.height * 3 / 100),
-                                Container(
-                                  width: size.width * 12 / 100,
-                                  height: size.width * 12 / 100,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: AppColor.secondryColor(context),
-                                  ),
-                                  child: Center(
-                                    child: Image.asset(
-                                      AppImage.giftnewIcon,
-                                      width: size.width * 7 / 100,
-                                      height: size.width * 7 / 100,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      SizedBox(width: size.width * 4 / 100),
-
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Enter the invite code shared to you\nby your friend.",
-                              style: TextStyle(
-                                fontSize: 14,
-                                height: 1.3,
-                                fontFamily: AppFont.fontFamily,
-                                fontWeight: FontWeight.w400,
-                                color: AppColor.secondryColor(context),
-                              ),
-                            ),
-                            SizedBox(height: size.height * 4.5 / 100),
-                            Text(
-                              "Complete the Signup process and\nboth will receive a discount coupon\non your mail.",
-                              style: TextStyle(
-                                fontSize: 13.6,
-                                height: 1.3,
-                                fontFamily: AppFont.fontFamily,
-                                fontWeight: FontWeight.w400,
-                                color: AppColor.secondryColor(context),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: size.height * 5 / 100),
-
-                Container(
-                  width: size.width * 88 / 100,
-                  decoration: BoxDecoration(
-                    color: AppColor.refercontainercolor(context),
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                  child: TextFormField(
-                    controller: referCodeController,
-                    maxLength: 8,
-                    cursorColor: AppColor.secondryColor(context),
-                    style: TextStyle(
-                      color: AppColor.secondryColor(context),
-                      fontFamily: AppFont.fontFamily,
                     ),
-                    decoration: InputDecoration(
-                      hintText: "Enter your code here",
-                      counterText: "",
-                      hintStyle: TextStyle(
-                        color: AppColor.hinttextcolor(context),
+                    SizedBox(height: size.height * 0.08),
+                    // Rocket icon with glow
+                    Container(
+                      width: size.width * 0.28,
+                      height: size.width * 0.28,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFFF1E8E), Color(0xFF9B1FFF)],
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0xFFFF1E8E).withOpacity(0.4),
+                            blurRadius: 30,
+                            spreadRadius: 5,
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        Icons.card_giftcard_rounded,
+                        size: size.width * 0.14,
+                        color: Colors.white,
+                      ),
+                    ),
+                    SizedBox(height: size.height * 0.04),
+                    // Coming Soon pill
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(30),
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFFF1E8E), Color(0xFF9B1FFF)],
+                        ),
+                      ),
+                      child: const Text(
+                        'Coming Soon',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: size.height * 0.03),
+                    Text(
+                      'Referral Rewards',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: size.width * 0.07,
+                        fontWeight: FontWeight.w800,
                         fontFamily: AppFont.fontFamily,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 12,
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                          vertical: 16, horizontal: 20),
-
-                      // ✅ DEFAULT BORDER KE SAATH RADIUS
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(50),
-                        borderSide: BorderSide(color: AppColor.buttonColor),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(50),
-                        borderSide: BorderSide(color: AppColor.buttonColor),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(50),
-                        borderSide: BorderSide(color: AppColor.buttonColor),
                       ),
                     ),
-                  ),
-                ),
-
-                SizedBox(height: size.height * 30 / 100),
-
-                // Verify Button
-                GestureDetector(
-                  onTap: () {
-                    referCodeValidation();
-                  },
-                  child: Container(
-                    width: size.width * 88 / 100,
-                    height: size.height * 6 / 100,
-                    decoration: BoxDecoration(
-                      color: AppColor.buttonColor,
-                      borderRadius: BorderRadius.circular(50),
-                    ),
-                    child: Center(
+                    SizedBox(height: size.height * 0.02),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: size.width * 0.1),
                       child: Text(
-                        "Verify",
+                        'Our referral rewards program is launching soon! Invite friends and earn exclusive rewards together.',
+                        textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 16,
+                          color: Colors.white.withOpacity(0.7),
+                          fontSize: size.width * 0.038,
+                          height: 1.6,
                           fontFamily: AppFont.fontFamily,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.secondryColor(context),
                         ),
                       ),
                     ),
-                  ),
+                    SizedBox(height: size.height * 0.05),
+                    // Back button
+                    GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Container(
+                        margin: EdgeInsets.symmetric(
+                            horizontal: size.width * 0.1),
+                        padding: EdgeInsets.symmetric(
+                            vertical: size.height * 0.018),
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.2),
+                          ),
+                        ),
+                        child: const Text(
+                          'Go Back',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-
-                SizedBox(height: size.height * 4 / 100),
               ],
             ),
           ),
