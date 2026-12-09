@@ -1007,12 +1007,7 @@ class HomeWidget {
                                   size: circleDiameter * 0.55,
                                 ),
                               ),
-                              const SizedBox(width: 4),
-                              _doubleChevron(
-                                size: circleDiameter * 0.85,
-                                pointRight: false,
-                                fillColor: AppColor.redColor,
-                              ),
+                              
                             ],
                           ),
                         ),
@@ -1038,12 +1033,7 @@ class HomeWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              _doubleChevron(
-                                size: circleDiameter * 0.85,
-                                pointRight: true,
-                                fillColor: AppColor.greenColor,
-                              ),
-                              const SizedBox(width: 4),
+
                               Container(
                                 width: circleDiameter,
                                 height: circleDiameter,
@@ -1588,12 +1578,7 @@ class HomeWidget {
                                 size: circleDiameter * 0.55,
                               ),
                             ),
-                            const SizedBox(width: 4),
-                            _doubleChevron(
-                              size: circleDiameter * 0.85,
-                              pointRight: false,
-                              fillColor: AppColor.redColor,
-                            ),
+                            
                           ],
                         ),
                       ),
@@ -1618,12 +1603,7 @@ class HomeWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            _doubleChevron(
-                              size: circleDiameter * 0.85,
-                              pointRight: true,
-                              fillColor: AppColor.greenColor,
-                            ),
-                            const SizedBox(width: 4),
+
                             Container(
                               width: circleDiameter,
                               height: circleDiameter,
@@ -2125,12 +2105,7 @@ class HomeWidget {
                                 size: circleDiameter * 0.55,
                               ),
                             ),
-                            const SizedBox(width: 4),
-                            _doubleChevron(
-                              size: circleDiameter * 0.85,
-                              pointRight: false,
-                              fillColor: AppColor.redColor,
-                            ),
+                            
                           ],
                         ),
                       ),
@@ -2155,12 +2130,7 @@ class HomeWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            _doubleChevron(
-                              size: circleDiameter * 0.85,
-                              pointRight: true,
-                              fillColor: AppColor.greenColor,
-                            ),
-                            const SizedBox(width: 4),
+
                             Container(
                               width: circleDiameter,
                               height: circleDiameter,

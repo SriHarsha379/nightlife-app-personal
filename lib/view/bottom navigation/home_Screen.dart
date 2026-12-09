@@ -1620,7 +1620,9 @@ class _HomeState extends State<Home> {
                               up: false,
                             ),
                             numberOfCardsDisplayed: 1,
-                            cardBuilder: (context, index, _, __) {
+                            cardBuilder: (context, index, hPercent, vPercent) => SwipeTintOverlay(
+  horizontalPercent: hPercent,
+  child: Builder(builder: (context) {
                               if (index < 0 ||
                                   index >= visibleMembers.length) {
                                 return _buildSwipeCardFallback('member');
@@ -1764,7 +1766,8 @@ class _HomeState extends State<Home> {
                                   ],
                                 ),
                               );
-                            },
+                            }),
+),
                           ),
                         ),
                       ),
@@ -1825,7 +1828,9 @@ class _HomeState extends State<Home> {
                               up: false,
                             ),
                             numberOfCardsDisplayed: 1,
-                            cardBuilder: (context, index, _, __) {
+                            cardBuilder: (context, index, hPercent, vPercent) => SwipeTintOverlay(
+  horizontalPercent: hPercent,
+  child: Builder(builder: (context) {
                               if (index < 0 ||
                                   index >= visibleEvents.length) {
                                 return _buildSwipeCardFallback('event');
@@ -1991,7 +1996,8 @@ class _HomeState extends State<Home> {
                                   ],
                                 ),
                               );
-                            },
+                            }),
+),
                           ),
                         ),
                       ),
@@ -2052,7 +2058,9 @@ class _HomeState extends State<Home> {
                               up: false,
                             ),
                             numberOfCardsDisplayed: 1,
-                            cardBuilder: (context, index, _, __) {
+                            cardBuilder: (context, index, hPercent, vPercent) => SwipeTintOverlay(
+  horizontalPercent: hPercent,
+  child: Builder(builder: (context) {
                               if (index < 0 ||
                                   index >= visibleVenues.length) {
                                 return _buildSwipeCardFallback('venue');
@@ -2215,7 +2223,8 @@ class _HomeState extends State<Home> {
                                   ],
                                 ),
                               );
-                            },
+                            }),
+),
                           ),
                         ),
                       ),
@@ -2258,4 +2267,36 @@ class _HomeState extends State<Home> {
         receiverImage: receiverImage,
         conversationId: conversationId,
       );
+}
+
+// Tinder-style tint: green while dragging right (like), red while dragging left (pass)
+class SwipeTintOverlay extends StatelessWidget {
+  final Widget child;
+  final num horizontalPercent;
+  const SwipeTintOverlay({
+    super.key,
+    required this.child,
+    required this.horizontalPercent,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = horizontalPercent.toDouble();
+    final strength = (p.abs() / 100).clamp(0.0, 1.0);
+    final opacity = (strength * 1.5).clamp(0.0, 1.0) * 0.4;
+    final color = p > 0 ? const Color(0xFF00C853) : const Color(0xFFE53935);
+    return Stack(
+      children: [
+        child,
+        Positioned.fill(
+          child: IgnorePointer(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(30),
+              child: ColoredBox(color: color.withValues(alpha: opacity)),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
