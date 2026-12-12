@@ -2793,6 +2793,24 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                                       .fontFamily),
                                                             ),
                                                           ),
+                                                        if (mine &&
+                                                            showText &&
+                                                            _raw(message['_id'])
+                                                                .startsWith('tmp_'))
+                                                          Padding(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .only(top: 2),
+                                                            child: Text(
+                                                              'Sending…',
+                                                              style: TextStyle(
+                                                                fontSize: 10,
+                                                                color: AppColor
+                                                                    .greyLightColor(
+                                                                        context),
+                                                              ),
+                                                            ),
+                                                          ),
                                                       ],
                                                     ),
                                                   ],
