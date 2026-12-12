@@ -313,7 +313,10 @@ class _MediaViewerBottomSheetState extends State<MediaViewerBottomSheet> {
     return SafeArea(
       child: Scaffold(
         backgroundColor: Colors.transparent.withValues(alpha: 0.2),
-        body: Column(
+        body: Stack(
+          children: [
+            Positioned.fill(
+              child: Column(
           children: [
             /// ================= MAIN VIEW =================
             Expanded(
@@ -488,6 +491,34 @@ class _MediaViewerBottomSheetState extends State<MediaViewerBottomSheet> {
             ),
             SizedBox(
               height: MediaQuery.of(context).size.height * 2 / 100,
+            ),
+          ],
+        ),
+            ),
+            Positioned(
+              top: 8,
+              right: 8,
+              child: IconButton(
+                icon: const Icon(Icons.close, color: Colors.white),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ),
+            Positioned(
+              top: 14,
+              left: 0,
+              right: 0,
+              child: IgnorePointer(
+                child: Center(
+                  child: Text(
+                    '${_currentIndex + 1} / ${widget.mediaList.length}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
         ),

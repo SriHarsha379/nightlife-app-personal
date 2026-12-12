@@ -224,6 +224,9 @@ class GalleryBottomSheet {
     }
 
     if (imageUrl.startsWith('http')) {
+      return _RetryNetworkImage(url: imageUrl);
+    }
+    if (false) {
       return Image.network(
         imageUrl,
         fit: BoxFit.cover,
@@ -256,6 +259,43 @@ class GalleryBottomSheet {
           AppImage.dummyImageIcon,
           fit: BoxFit.cover,
         );
+      },
+    );
+  }
+}
+
+
+class _RetryNetworkImage extends StatefulWidget {
+  final String url;
+  const _RetryNetworkImage({required this.url});
+  @override
+  State<_RetryNetworkImage> createState() => _RetryNetworkImageState();
+}
+
+class _RetryNetworkImageState extends State<_RetryNetworkImage> {
+  int _attempt = 0;
+  @override
+  Widget build(BuildContext context) {
+    return Image.network(
+      widget.url,
+      key: ValueKey(_attempt),
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.broken_image_outlined, color: Colors.white70, size: 40),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: () => setState(() => _attempt++),
+              child: const Text('Retry'),
+            ),
+          ],
+        ),
+      ),
+      loadingBuilder: (context, child, progress) {
+        if (progress == null) return child;
+        return const Center(child: CircularProgressIndicator());
       },
     );
   }

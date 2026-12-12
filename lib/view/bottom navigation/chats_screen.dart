@@ -696,7 +696,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                 children: [
                                   SizedBox(height: size.height * 2 / 100),
                                   Text(
-                                    AppLanguage.welcomeText[language],
+                                    'Chats',
                                     style: TextStyle(
                                       fontFamily: AppFont.fontFamily,
                                       fontSize: 11,
@@ -873,6 +873,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                             ),
                           ),
                           border: InputBorder.none,
+                          hintText: 'Search chats',
                           hintStyle: AppConstant.textFilledStyle(context),
                           contentPadding: EdgeInsets.symmetric(
                             vertical: 12,

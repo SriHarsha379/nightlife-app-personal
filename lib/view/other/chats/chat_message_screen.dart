@@ -1,4 +1,5 @@
-﻿import 'dart:async';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'dart:io';
@@ -148,6 +149,8 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
     // on first actual use, so this eager call just needs removing.
 
     _scrollController.addListener(_onChatScroll);
+    _restoreDraft();
+    messageTextEditingController.addListener(_saveDraft);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _socketProvider =
@@ -180,6 +183,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
     _scrollController.dispose();
     _messageFocusNode.dispose();
     _speech.stop();
+    messageTextEditingController.removeListener(_saveDraft);
     messageTextEditingController.dispose();
     _controller.dispose();
     super.dispose();
@@ -951,6 +955,40 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
   // -----------------------------------------------------------------
   // Send message
   // -----------------------------------------------------------------
+  String get _draftKey => 'chat_draft_${widget.receiverId}';
+
+  Future<void> _restoreDraft() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getString(_draftKey) ?? '';
+      if (saved.isNotEmpty && mounted && messageTextEditingController.text.isEmpty) {
+        messageTextEditingController.text = saved;
+        messageTextEditingController.selection = TextSelection.fromPosition(
+          TextPosition(offset: saved.length),
+        );
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _saveDraft() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final t = messageTextEditingController.text;
+      if (t.trim().isEmpty) {
+        await prefs.remove(_draftKey);
+      } else {
+        await prefs.setString(_draftKey, t);
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _clearDraft() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_draftKey);
+    } catch (_) {}
+  }
+
   void _sendMessage() {
     if (_blockedByMe) return;
     final text = messageTextEditingController.text.trim();
@@ -982,6 +1020,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
     _refreshConversationListAfterSend();
 
     messageTextEditingController.clear();
+    _clearDraft();
     if (_pendingSharedEvent != null) {
       setState(() {
         _pendingSharedEvent = null;

@@ -241,6 +241,24 @@ class _InviteMembersTypeBottomSheetState
                         ),
                       );
                     }
+                    if (!loading && items.isEmpty) {
+                      return Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 32),
+                          child: Text(
+                            isEvent
+                                ? 'No events available to share right now. Try again later.'
+                                : 'No venues available to share right now. Try again later.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: AppColor.greyLightColor(context),
+                              fontFamily: AppFont.fontFamily,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
                     return SingleChildScrollView(
                       controller: isEvent
                           ? _eventScrollController
@@ -338,7 +356,68 @@ class _InviteMembersTypeBottomSheetState
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                     trailing: GestureDetector(
-                                      onTap: () {
+                                      onTap: () async {
+                                        final confirmed = await showDialog<bool>(
+                                          context: context,
+                                          builder: (dCtx) => AlertDialog(
+                                            title: Text(
+                                              'Send to ${widget.receiverName}?',
+                                            ),
+                                            content: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(12),
+                                                  child: Image(
+                                                    image: _providerFor(resolved),
+                                                    height: 120,
+                                                    width: 120,
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder: (_, __, ___) =>
+                                                        Image.asset(
+                                                      AppImage.dummyImageIcon,
+                                                      height: 120,
+                                                      width: 120,
+                                                      fit: BoxFit.cover,
+                                                    ),
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 12),
+                                                Text(
+                                                  name,
+                                                  textAlign: TextAlign.center,
+                                                  style: const TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.w600),
+                                                ),
+                                                const SizedBox(height: 6),
+                                                Text(
+                                                  isEvent
+                                                      ? 'This event will be shared in your chat.'
+                                                      : 'This venue will be shared in your chat.',
+                                                  textAlign: TextAlign.center,
+                                                  style: const TextStyle(
+                                                      fontSize: 12),
+                                                ),
+                                              ],
+                                            ),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () =>
+                                                    Navigator.pop(dCtx, false),
+                                                child: const Text('Cancel'),
+                                              ),
+                                              TextButton(
+                                                onPressed: () =>
+                                                    Navigator.pop(dCtx, true),
+                                                child: const Text('Send'),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                        if (confirmed != true) return;
+                                        if (!mounted) return;
                                         setState(() => _sentIds.add(key));
                                         final sharedItem = _sharedItemPayload(
                                           item,
