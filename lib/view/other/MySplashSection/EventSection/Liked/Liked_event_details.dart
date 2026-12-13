@@ -1668,7 +1668,6 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
                                                               );
                                                             }
                                                           },
-                                                          // ✅ FIX: audit #27
                                                           child: Container(
                                                             width: size.width * 45 / 100,
                                                             decoration: BoxDecoration(
@@ -1719,7 +1718,6 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
                                                       child: Text(
                                                         textAlign:
                                                         TextAlign.center,
-                                                        // ✅ FIX: audit #27 — hide urgency text when ended
                                                         isEnded
                                                             ? 'This event has ended. Check back for future events.'
                                                             : AppLanguage.secureYourspotText[language],

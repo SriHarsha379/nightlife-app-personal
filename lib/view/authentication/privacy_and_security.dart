@@ -74,7 +74,6 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
               ),
               SizedBox(height: size.height * 1 / 100),
 
-              // ✅ FIX: audit #43 — Visibility section restored
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 17.0),
                 child: Text(
@@ -151,7 +150,6 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
                         height: 0,
                       ),
                     ),
-                    // ✅ FIX: audit #43 — explain what visibility affects
                     const SizedBox(height: 6),
                     Text(
                       "When off, your profile won't appear in member discovery or search results.",

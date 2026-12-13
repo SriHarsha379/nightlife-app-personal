@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../utilities/app_color.dart';
 import '../utilities/app_font.dart';
 
-/// One-time swipe gesture tutorial overlay — audit #19
+/// One-time swipe gesture tutorial overlay
 /// Shows on first home screen visit, auto-dismisses after 3 seconds
 /// or on tap. Never shown again after first dismiss.
 class SwipeTutorialOverlay extends StatefulWidget {

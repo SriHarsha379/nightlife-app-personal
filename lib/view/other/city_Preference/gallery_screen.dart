@@ -367,7 +367,6 @@ class _GalleryScreenState extends State<GalleryScreen> {
                 ),
               ),
             ),
-          // ✅ FIX: audit #16 — pending upload indicator
           Positioned.fill(
             child: Container(
               decoration: BoxDecoration(

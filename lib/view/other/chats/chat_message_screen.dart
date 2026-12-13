@@ -111,7 +111,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
   bool _unfriendByMe = false;
   bool _reportStatus = false;
   bool _isMyFirendStatus = false;
-  bool _isReceiverDeleted = false; // ✅ audit #46 — deleted account handling
+  bool _isReceiverDeleted = false;
 
   String _relationStatusLoadedForUserId = '';
   bool _relationStatusLoading = false;
@@ -229,7 +229,6 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
       _startUserStatusPolling();
     }
 
-    // ✅ audit #46 — check if receiver account is deleted
     if (_receiverId.isNotEmpty && AppConstant.token.isNotEmpty) {
       try {
         final uri = Uri.parse(
@@ -1096,7 +1095,6 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
   }
 
   void _openOtherUserProfile() {
-    // ✅ audit #46 — block profile navigation for deleted accounts
     if (_isReceiverDeleted) {
       SnackBarToastMessage.info(context, 'This account is no longer available');
       return;
@@ -2422,7 +2420,6 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                   child: Column(
                     children: [
                       // -- Top bar --
-                      // ✅ audit #46 — deleted account banner
                       if (_isReceiverDeleted)
                         Container(
                           width: size.width,
@@ -2844,7 +2841,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                       AnimatedPadding(
                         duration: const Duration(milliseconds: 180),
                         curve: Curves.easeOut,
-                        // ✅ FIX: include home indicator padding — audit #36
+                        // ✅ FIX: include home indicator padding
                         padding: EdgeInsets.only(
                             bottom: MediaQuery.of(context).viewInsets.bottom +
                                 (MediaQuery.of(context).viewInsets.bottom == 0
@@ -2882,7 +2879,6 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                     );
                                   }
 
-                                  // ✅ audit #46 — disabled composer for deleted accounts
                                   if (_isReceiverDeleted) {
                                     return Container(
                                       width: size.width * 90 / 100,
@@ -3244,7 +3240,6 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                               color: Colors.white,
                             ),
                           ),
-                          // ✅ FIX: audit #37 — clarify label covers events AND venues
                           Text('Events & Venues',
                               style: TextStyle(
                                   fontSize: 15,

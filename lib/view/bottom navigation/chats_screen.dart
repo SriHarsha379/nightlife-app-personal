@@ -37,7 +37,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   static const String _locationPrefix = '__loc__';
 
   late TextEditingController searchController;
-  final Set<String> _deletedUserIds = {}; // ✅ audit #46 — deleted users cache
+  final Set<String> _deletedUserIds = {};
   final ScrollController _conversationScrollController = ScrollController();
   final FocusNode _chatSearchFocusNode = FocusNode();
   UserChatSocketProvider? _socketProvider;
@@ -311,7 +311,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     return receiver.isNotEmpty ? receiver : sender;
   }
 
-  // ✅ audit #46 — check if user is deleted
   Future<void> _checkIfUserDeleted(String userId) async {
     if (_deletedUserIds.contains(userId)) return;
     try {
@@ -800,7 +799,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                     ),
 
                     SizedBox(height: size.height * 1 / 100),
-                    // ✅ FIX: audit #36 — clear chat heading
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: size.width * 5 / 100),
                       child: Text(
@@ -1174,7 +1172,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                 Map<String, dynamic>.from(
                                     filteredConversations[index]);
                                 final title = _conversationName(chat);
-                                // ✅ audit #46 — show deleted indicator
                                 final otherUserId = _conversationReceiverId(chat);
                                 if (otherUserId.isNotEmpty && !_deletedUserIds.contains(otherUserId)) {
                                   _checkIfUserDeleted(otherUserId);

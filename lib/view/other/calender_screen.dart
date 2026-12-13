@@ -240,7 +240,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                           MediaQuery.of(context).size.height *
                                               3 /
                                               100),
-                                  // ✅ FIX: audit #24 — useful no-results state
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [

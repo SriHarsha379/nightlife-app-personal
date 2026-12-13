@@ -512,7 +512,6 @@ class _NotificationsState extends State<Notifications> {
                                   padding: EdgeInsets.symmetric(vertical: 24),
                                   child: CircularProgressIndicator(),
                                 ),
-                              // ✅ FIX: audit #45 — friendly empty state
                               if (!controller.isLoading &&
                                   recent.isEmpty &&
                                   older.isEmpty)

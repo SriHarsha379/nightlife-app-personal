@@ -791,7 +791,6 @@ class _LikedMemberDetailState extends State<LikedMemberDetail> {
                                     SizedBox(
                                       height: size.height * 1 / 100,
                                     ),
-                                    // ✅ FIX: audit #34 — Wrap for scan-friendly details
                                     Wrap(
                                       spacing: 8,
                                       runSpacing: 4,

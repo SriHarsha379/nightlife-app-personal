@@ -607,7 +607,6 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
               ),
             ),
           ),
-          // ✅ FIX: audit #01 — removed page dots, keeping only
           // LinearProgressIndicator above for one clear progress signal
           SizedBox(height: size.height * 0.02),
           if (!_isLastPage)

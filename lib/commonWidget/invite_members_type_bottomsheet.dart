@@ -208,7 +208,6 @@ class _InviteMembersTypeBottomSheetState
                 color: AppColor.secondryColor(context),
               ),
               SizedBox(height: size.height * 0.015),
-              // ✅ FIX: audit #38 — clear sheet heading
               Text(
                 'Share an Event or Venue',
                 style: TextStyle(

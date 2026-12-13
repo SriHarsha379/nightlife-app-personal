@@ -1310,7 +1310,6 @@ class HomeWidget {
                                       fontSize: 22,
                                       fontWeight: FontWeight.bold,
                                     ),
-                                    // ✅ FIX: audit #20 — 2 lines so title isn't cut off
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -1439,7 +1438,7 @@ class HomeWidget {
                   ),
                 ),
 
-                //! Categories on Left Side — ✅ audit #20 — bottom of image
+                //! Categories on Left Side
                 if (categories != null && categories.isNotEmpty)
                   Positioned(
                     top: 8,
@@ -1463,8 +1462,6 @@ class HomeWidget {
                                     color: const Color(0xFF9C27B0),
                                     width: 1,
                                   ),
-                                  // ✅ FIX: audit #20 — reduced shadow so
-                                  // chips don't compete with the photo
                                   boxShadow: [
                                     BoxShadow(
                                       color: const Color(0xFF9C27B0)
@@ -1876,7 +1873,6 @@ class HomeWidget {
                                       fontSize: 22,
                                       fontWeight: FontWeight.bold,
                                     ),
-                                    // ✅ FIX: audit #20 — 2 lines so title isn't cut off
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -1967,7 +1963,7 @@ class HomeWidget {
                   ),
                 ),
 
-                //! Categories on Left Side — ✅ audit #20 — bottom of image
+                //! Categories on Left Side
                 if (categories != null && categories.isNotEmpty)
                   Positioned(
                     top: 8,
@@ -1990,8 +1986,6 @@ class HomeWidget {
                                   border: Border.all(
                                       color: const Color(0xFF9C27B0),
                                       width: 1),
-                                  // ✅ FIX: audit #20 — reduced shadow so
-                                  // chips don't compete with the photo
                                   boxShadow: [
                                     BoxShadow(
                                       color: const Color(0xFF9C27B0)

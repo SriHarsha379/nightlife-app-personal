@@ -358,7 +358,6 @@ class _AdditionalInfoScreenState extends State<AdditionalInfoScreen> {
                                       7 /
                                       100,
                                   child: AppTextField(
-                                    // ✅ FIX: audit #11 — floating label
                                     label: AppLanguage.bioOptionalText[language],
                                     hint: 'Tell people about yourself...',
                                     maxLength: AppConstant.fullNameText,
@@ -383,7 +382,6 @@ class _AdditionalInfoScreenState extends State<AdditionalInfoScreen> {
                                   focusNode: _instagramFocusNode,
                                   maxLength: AppConstant.fullNameText,
                                   decoration: InputDecoration(
-                                    // ✅ FIX: audit #11 — persistent label
                                     labelText: 'Instagram',
                                     floatingLabelBehavior: FloatingLabelBehavior.always,
                                     labelStyle: TextStyle(

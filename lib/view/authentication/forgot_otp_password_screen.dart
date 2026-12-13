@@ -217,7 +217,7 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                     );
                   },
                 ),
-                // ✅ FIX: safe area bottom padding — audit #02
+                // ✅ FIX: safe area bottom padding
                 SizedBox(
                   height: MediaQuery.of(context).padding.bottom + 24,
                 ),

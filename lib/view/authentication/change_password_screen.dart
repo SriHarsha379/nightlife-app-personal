@@ -144,7 +144,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       SizedBox(
                         height: MediaQuery.of(context).size.height * 4 / 100,
                       ),
-                      // ✅ FIX: audit #46 — floating labels + password rules shown
                       Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: MediaQuery.of(context).size.width * 0.075,
@@ -171,7 +170,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                           textInputAction: TextInputAction.next,
                         ),
                       ),
-                      // ✅ audit #46 — show rules before error
                       Padding(
                         padding: EdgeInsets.only(
                           left: MediaQuery.of(context).size.width * 0.08,

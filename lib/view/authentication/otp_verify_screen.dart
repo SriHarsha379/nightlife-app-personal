@@ -329,7 +329,7 @@ class _OtpVerifyState extends State<OtpVerify> {
                               ),
                             ),
                             const SizedBox(width: 6),
-                            // ✅ FIX: "Change number" link — audit #08
+                            // ✅ FIX: "Change number" link
                             GestureDetector(
                               onTap: () => Navigator.pop(context),
                               child: const Text(
@@ -352,7 +352,7 @@ class _OtpVerifyState extends State<OtpVerify> {
                       Pinput(
                         length: 6,
                         controller: pinputInputController,
-                        // ✅ FIX: SMS autofill on iOS + Android — audit #08
+                        // ✅ FIX: SMS autofill on iOS + Android
                         keyboardType: TextInputType.number,
                         autofillHints: const [AutofillHints.oneTimeCode],
                         hapticFeedbackType: HapticFeedbackType.lightImpact,

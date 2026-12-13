@@ -371,7 +371,6 @@ class _LocationFilterBottomSheetState extends State<LocationFilterBottomSheet> {
                 ),
               ),
               const SizedBox(height: 4),
-              // ✅ FIX: audit #25 — explain what filter affects
               Text(
                 "Filters members, events and venues shown in Search and Home",
                 style: TextStyle(

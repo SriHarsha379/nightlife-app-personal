@@ -101,7 +101,6 @@ class _Profile1State extends State<Profile1> {
             return;
           }
           setState(() { _selectedMediaList.remove(imageData); });
-          // ✅ FIX: audit #16 — retry option on failure
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: const Text('Upload failed. Tap to retry.'),
             backgroundColor: Colors.red.shade700,
@@ -778,7 +777,6 @@ class _Profile1State extends State<Profile1> {
                                 fontWeight: FontWeight.w500,
                                 color: AppColor.secondryColor(context)),
                           ),
-                          // ✅ FIX: audit #16 — show file limit before selection
                           Consumer<ProfileController>(
                             builder: (context, ctrl, _) {
                               final used = ctrl.getGalleryItems().length + _selectedMediaList.length;
@@ -1108,7 +1106,6 @@ class _Profile1State extends State<Profile1> {
                         fit: BoxFit.cover,
                       ),
                     ),
-                    // ✅ FIX: audit #16 — uploading overlay on local items
                     Positioned.fill(
                       child: Container(
                         decoration: BoxDecoration(

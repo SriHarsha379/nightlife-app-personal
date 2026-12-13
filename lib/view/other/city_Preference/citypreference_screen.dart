@@ -748,7 +748,6 @@ class _CityPreferenceState extends State<CityPreference> {
                                                             padding: EdgeInsets.only(right: 5),
                                                             child: Icon(Icons.star_rounded, size: 15, color: AppColor.pinkColor),
                                                           ),
-                                                        // ✅ FIX: audit #07 — long city name wrapping
                                                         Flexible(
                                                           child: Text(
                                                             cityName,
@@ -1040,7 +1039,6 @@ class _CityPreferenceState extends State<CityPreference> {
                                                                 : Colors.black,
                                                           ),
                                                         ),
-                                                        // ✅ FIX: audit #10 — explain what broadening does
                                                         Text(
                                                           "Show members & venues beyond your selected cities",
                                                           style: TextStyle(

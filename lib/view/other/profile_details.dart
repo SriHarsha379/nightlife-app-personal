@@ -511,7 +511,7 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
                               textInputAction: TextInputAction.next,
                             ),
                             const SizedBox(height: 6),
-                            // ✅ Password rules shown before error — audit #05
+                            // ✅ Password rules shown before error
                             Padding(
                               padding:
                                   const EdgeInsets.only(left: 4, bottom: 10),
@@ -619,7 +619,7 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
                             ),
                           ),
 
-                          // ✅ Safe area bottom padding — audit #02
+                          // ✅ Safe area bottom padding
                           SizedBox(
                             height:
                                 MediaQuery.of(context).padding.bottom + 24,

@@ -545,7 +545,7 @@ class _VenuePagesState extends State<VenuePages> {
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
                       // ✅ FIX: padding so Reserve button is never hidden
-                      // behind the floating action bar — audit #29
+                      // behind the floating action bar
                       padding: EdgeInsets.only(
                         bottom: size.height * 9 / 100,
                       ),
@@ -707,7 +707,7 @@ class _VenuePagesState extends State<VenuePages> {
                             ),
                           ),
                           SizedBox(height: size.height * 2 / 100),
-                          // ✅ FIX: grouped venue info — audit #26
+                          // ✅ FIX: grouped venue info
                           Container(
                             width: size.width * 92 / 100,
                             padding: const EdgeInsets.all(14),
@@ -997,7 +997,6 @@ class _VenuePagesState extends State<VenuePages> {
                                   ? 1
                                   : _recentEvents.length,
                               itemBuilder: (context, index) {
-                                // ✅ FIX: audit #30 — compact text empty state
                                 // replacing oversized image card
                                 if (_recentEvents.isEmpty) {
                                   return Container(
@@ -1118,7 +1117,6 @@ class _VenuePagesState extends State<VenuePages> {
                                                     color: Colors.white,
                                                   ),
                                                 ),
-                                                // ✅ FIX: audit #29 — explain what fee covers
                                                 Text(
                                                   reservationFee == 0
                                                       ? "No booking fee"

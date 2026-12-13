@@ -1483,7 +1483,6 @@ class _SearchScreenState extends State<SearchScreen> {
                                                                       ),
                                                                     ),
                                                                     if (categoryList.isNotEmpty)
-                                                                      // ✅ FIX: audit #22 — chips at bottom, not covering key image content
                                                                       Positioned(
                                                                         left: 10,
                                                                         bottom: 10,
@@ -2154,7 +2153,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                                                       if (categoryList.isNotEmpty)
                                                                         Positioned(
                                                                           left: 10,
-                                                                          bottom: 10,  // ✅ audit #22
+                                                                          bottom: 10,
                                                                           right: 10,
                                                                           child: Wrap(
                                                                             spacing: 6,

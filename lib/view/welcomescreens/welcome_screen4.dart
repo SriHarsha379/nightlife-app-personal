@@ -104,7 +104,6 @@ class _WelcomeScreen4State extends State<WelcomeScreen4>
                     alignment: Alignment.bottomCenter,
                     child: Container(
                       width: w,
-                      // ✅ FIX: audit #02 — use constraints instead of fixed height
                       // so Sign In is never clipped on small phones
                       constraints: BoxConstraints(minHeight: h * 0.48),
                       decoration: BoxDecoration(
@@ -175,7 +174,6 @@ class _WelcomeScreen4State extends State<WelcomeScreen4>
                           ),
 
                           SizedBox(height: h * 0.02),
-                          // ✅ FIX: audit #02 — returning users need Sign In
                           GestureDetector(
                             onTap: () {
                               Navigator.push(

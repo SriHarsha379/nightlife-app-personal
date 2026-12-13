@@ -237,7 +237,6 @@ class _AboutYouScreenState extends State<AboutYouScreen> {
                     ),
                   ),
                   SizedBox(height: size.height * 1 / 100),
-                  // ✅ FIX: audit #13 — explain who sees these answers
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: size.width * 5 / 100),
                     child: Text(

@@ -90,7 +90,7 @@ class AppLanguage {
 
   static const demographicSurveyText = ["Demographic Survey"];
   static const settingsText = ["Settings"];
-  static const aboutUsText = ["Our Story"];  // audit #44 — different from About (version)
+  static const aboutUsText = ["Our Story"];
   static const termsConditionText = ["Terms & Conditions"];
   static const privacyPolicyText = ["Privacy & Security"];
   static const contactUsText = ["Contact Us"];
@@ -451,7 +451,7 @@ class AppLanguage {
   static const accountSetting = ["Account Settings"];
   static const appPreferences = ["App Preferences"];
   static const darkModeText = ["Dark Mode"];
-  static const supportText = ["Live Support & Chat"];  // audit #44
+  static const supportText = ["Live Support & Chat"];
   static const aboutText = ["About"];
   static const deletetext = ["Delete"];
   static const recentFriends = ["Recent friends"];
@@ -459,9 +459,9 @@ class AppLanguage {
   static const eventStatementtext = [
     "your events, venues, and connections, all about YOU"
   ];
-  static const addthreeMoreTExt = ["Add more images (optional)"];  // audit #44
-  static const completeBio = ["Add a bio (optional)"];  // audit #44
-  static const connectInstagramtext = ["Connect Instagram (optional)"];  // audit #44
+  static const addthreeMoreTExt = ["Add more images (optional)"];
+  static const completeBio = ["Add a bio (optional)"];
+  static const connectInstagramtext = ["Connect Instagram (optional)"];
   static const addFivevedios = ["Add 5 Videos"];
   static const addHobbyText = ["Add Hobby"];
 
@@ -473,7 +473,7 @@ class AppLanguage {
   static const trendingSearchtext = ["Trending Search"];
   static const aroundMetext = ["Around Me"];
   static const allFriendstext = ["All Friends"];
-  static const editDetailsText = ["Edit Profile"];  // audit #40 — was "Edit Details"
+  static const editDetailsText = ["Edit Profile"];
   static const enterYournameText = ["Enter your name"];
   static const date = ["11/11/2003"];
   static const edityourInterestsText = ["Edit your interests "];
@@ -548,7 +548,7 @@ class AppLanguage {
   static const onetwentyText = ["120"];
   static const friends = ["Friends"];
   static const fiveSixtyText = ["560"];
-  static const editSwipeprofileText = ["Manage Visibility"];  // audit #40 — was "Edit Swipe Profile"
+  static const editSwipeprofileText = ["Manage Visibility"];
   static const sanjana05Text = ["@sanjana05"];
   static const travellerText = ["Traveller"];
   static const lifeisaMovieText = ["Life is a Movie 🎥"];
@@ -815,7 +815,7 @@ class AppLanguage {
   static const setupYourPrefText = ["Set up your Preferences"];
   static const yourProfileText = ["Your Profile"];
   static const uploadPhotosstatementText = [
-    "Upload photos or videos to make your profile stand out. You can add up to 9 — even one is a great start."  // audit #15
+    "Upload photos or videos to make your profile stand out. You can add up to 9 — even one is a great start."
   ];
 
   //10/11

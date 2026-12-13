@@ -273,7 +273,6 @@ class _SupportScreenState extends State<SupportScreen> {
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                // ✅ FIX: audit #48 — explain difference
                                 Text(
                                   "Send us a message, we'll reply within 24 hours",
                                   style: TextStyle(

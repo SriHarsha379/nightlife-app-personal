@@ -40,7 +40,6 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
     super.dispose();
   }
 
-  // ✅ FIX: audit #48 — floating labels visible after typing
   InputDecoration _decoration(BuildContext context, String hint) {
     return InputDecoration(
       labelText: hint,

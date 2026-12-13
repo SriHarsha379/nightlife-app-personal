@@ -33,7 +33,6 @@ class _LoginScreenState extends State<LoginScreen>
   static final Uri _organizerWebsite = Uri.parse('https://hii.life/');
 
   // ✅ FIX: controllers are instance-level not global
-  // audit #03 — prevents stale data between sessions
   final TextEditingController _emailController    = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
@@ -187,7 +186,7 @@ class _LoginScreenState extends State<LoginScreen>
                     ),
                     padding: EdgeInsets.only(
                       // ✅ FIX: bottom padding so button never hides
-                      // behind home indicator — audit #02
+                      // behind home indicator
                       bottom: bottomPad + 16,
                     ),
                     child: Column(
@@ -212,7 +211,6 @@ class _LoginScreenState extends State<LoginScreen>
                         SizedBox(height: size.height * 0.04),
 
                         // ✅ FIX: AppTextField with floating label
-                        // audit #03 — label visible after typing
                         Padding(
                           padding: EdgeInsets.symmetric(
                               horizontal: size.width * 0.075),
@@ -243,7 +241,6 @@ class _LoginScreenState extends State<LoginScreen>
                         ),
 
                         // ✅ FIX: Forgot password beside password field
-                        // audit #03
                         Padding(
                           padding: EdgeInsets.only(
                             right: size.width * 0.075,
@@ -273,7 +270,7 @@ class _LoginScreenState extends State<LoginScreen>
 
                         SizedBox(height: size.height * 0.03),
 
-                        // ✅ FIX: "Continue with Google" label — audit #03
+                        // ✅ FIX: "Continue with Google" label
                         // Plain icon alone is ambiguous
                         Padding(
                           padding: EdgeInsets.symmetric(
@@ -446,7 +443,7 @@ class _LoginScreenState extends State<LoginScreen>
 
                         SizedBox(height: size.height * 0.015),
 
-                        // ✅ FIX: Descriptive organiser link — audit #03
+                        // ✅ FIX: Descriptive organiser link
                         // "Click Here" → "Sign in as Organiser"
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,

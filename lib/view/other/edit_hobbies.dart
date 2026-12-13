@@ -787,7 +787,6 @@ class EditHobbiesScreenState extends State<EditHobbiesScreen> {
                         horizontal: 8,
                         vertical: 2,
                       ),
-                      // ✅ FIX: audit #42 — removed internal ID badge
                       // Database identifiers have no use in the UI
                     ),
                   ],

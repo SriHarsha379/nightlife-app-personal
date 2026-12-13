@@ -192,7 +192,7 @@ class MyAppFooterState extends State<MyAppFooter> {
                               : [],
                         ),
                         alignment: Alignment.center,
-                        // ✅ FIX: Add labels to nav items — audit #19
+                        // ✅ FIX: Add labels to nav items
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Column(
