@@ -3161,7 +3161,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Container(
-                  width: MediaQuery.of(context).size.width * 32 / 100,
+                  width: MediaQuery.of(context).size.width * 48 / 100,
                   height: MediaQuery.of(context).size.height * 18 / 100,
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
