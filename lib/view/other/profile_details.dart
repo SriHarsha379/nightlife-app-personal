@@ -507,7 +507,18 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
                               ),
                             ),
                           ),
-                          // ✅ All fields use AppTextField — labels always visible
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8, bottom: 10),
+                            child: Text(
+                              'Basic details',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: AppColor.pinkColor,
+                                fontFamily: AppFont.fontFamily,
+                              ),
+                            ),
+                          ),
                           AppTextField(
                             controller: _firstNameController,
                             label: AppLanguage.firstNameText[language],
@@ -534,6 +545,18 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
                           ),
                           const SizedBox(height: 16),
 
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8, bottom: 10),
+                            child: Text(
+                              'Contact and account',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: AppColor.pinkColor,
+                                fontFamily: AppFont.fontFamily,
+                              ),
+                            ),
+                          ),
                           AppTextField(
                             controller: _emailController,
                             label: AppLanguage.emailAddressText[language],
@@ -589,6 +612,18 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
                             const SizedBox(height: 16),
                           ],
 
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8, bottom: 10),
+                            child: Text(
+                              'About you',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: AppColor.pinkColor,
+                                fontFamily: AppFont.fontFamily,
+                              ),
+                            ),
+                          ),
                           // DOB
                           GestureDetector(
                             onTap: _showDatePicker,
