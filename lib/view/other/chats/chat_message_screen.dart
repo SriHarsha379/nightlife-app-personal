@@ -3599,7 +3599,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
       TopNotification.success(context, response['message'][language]);
       if (!mounted) return;
       Provider.of<UserChatSocketProvider>(context, listen: false)
-          .resetConversationListState();
+          .removeConversationWithUser(targetUserId);
       Navigator.of(context).pop();
       return;
     }

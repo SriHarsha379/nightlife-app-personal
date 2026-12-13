@@ -71,6 +71,8 @@ class UserChatSocketProvider extends ChangeNotifier {
   // Previously this tried to set _hasConversationListLoaded, _conversationList etc.
   // which are private to SocketProvider and caused compile errors.
   void resetConversationListState() => _socket.resetConversationListState();
+  void removeConversationWithUser(String otherUserId) =>
+      _socket.removeConversationWithUser(otherUserId);
 
   void joinConversationChat({
     required String userId,

@@ -146,6 +146,16 @@ class SocketProvider extends ChangeNotifier with WidgetsBindingObserver {
     return false;
   }
 
+  void removeConversationWithUser(String otherUserId) {
+    final id = otherUserId.trim();
+    if (id.isEmpty) return;
+    String idOf(dynamic v) =>
+        v is Map ? (v['_id'] ?? '').toString() : (v ?? '').toString();
+    _conversationList.removeWhere((e) =>
+        idOf(e['sender_id']) == id || idOf(e['receiver_id']) == id);
+    notifyListeners();
+  }
+
   void resetConversationListState() {
     _hasConversationListLoaded = false;
     _conversationList = [];
