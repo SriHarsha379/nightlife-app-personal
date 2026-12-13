@@ -241,7 +241,7 @@ class _CityPreferenceState extends State<CityPreference> {
                     text: (controller.getAllCitiesSelected ||
                         controller.allCitiesConfigured)
                         ? AppLanguage.continueText[language]
-                        : "Next",
+                        : AppLanguage.continueText[language],
                     onPress: () {
                       if (controller.getAllCitiesSelected) {
                         // Skip city/radius configuration entirely — go
