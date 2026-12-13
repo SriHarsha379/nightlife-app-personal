@@ -294,6 +294,8 @@ class _ForgotOtpverifyState extends State<ForgotOtpverify> {
                         Pinput(
                           length: widget.isEmail ? 4 : 6,
                           controller: pinputInputController,
+                          keyboardType: TextInputType.number,
+                          autofillHints: const [AutofillHints.oneTimeCode],
                           defaultPinTheme: PinTheme(
                             width:
                             MediaQuery.of(context).size.width * 12 / 100,

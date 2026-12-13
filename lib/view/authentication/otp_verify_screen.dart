@@ -452,7 +452,21 @@ class _OtpVerifyState extends State<OtpVerify> {
                         height: MediaQuery.of(context).size.height * 4.5 / 100,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: [],
+                          children: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context),
+                              child: const Text(
+                                'Change number',
+                                style: TextStyle(
+                                  color: AppColor.buttonColor,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: AppColor.buttonColor,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
 
