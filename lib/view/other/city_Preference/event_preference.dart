@@ -417,7 +417,7 @@ class _EventPreferenceState extends State<EventPreference> {
                     ),
 
                     // ✅ FIX: reduced bottom padding
-                    SizedBox(height: size.height * 10 / 100),
+                    SizedBox(height: size.height * 14 / 100),
                   ],
                 ),
               );
