@@ -1897,7 +1897,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                                           child:
                                                           Center(
                                                             child: Text(
-                                                              "Reserve",
+                                                              "View venue",
                                                               style: TextStyle(
                                                                 fontSize: 14,
                                                                 color: Colors.black,
@@ -2001,7 +2001,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                                               ),
                                                               child: Center(
                                                                 child: Text(
-                                                                  "Reserve",
+                                                                  "View venue",
                                                                   style: TextStyle(
                                                                     fontSize: 14,
                                                                     color: Colors.black,
@@ -2544,7 +2544,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                                               ),
                                                               child: const Center(
                                                                 child: Text(
-                                                                  "Get Tickets",
+                                                                  "View event",
                                                                   style: TextStyle(
                                                                     fontSize: 14,
                                                                     color: Colors.black,
@@ -2638,7 +2638,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                                                 ),
                                                                 child: const Center(
                                                                   child: Text(
-                                                                    "Get Tickets",
+                                                                    "View event",
                                                                     style: TextStyle(
                                                                       fontSize: 14,
                                                                       color: Colors.black,
