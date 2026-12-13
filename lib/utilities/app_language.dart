@@ -361,7 +361,7 @@ class AppLanguage {
   static const reportforrejectText = ["Report for Rejection"];
   static const descriptionText = ["Description"];
   static const deleteAccountDescriptionText = [
-    "You are about to send a request to the admin to delete your account. Once approved by the admin, your account and all data will be permanently deleted."
+    "Deleting your account deactivates it immediately and signs you out. Your profile will no longer be visible to other members."
   ];
   static const deleteaccountdescriptionText = [
     "You are about to send a request to the admin to delete your account. Once approved by the admin, your account and all data will be permanently deleted."
