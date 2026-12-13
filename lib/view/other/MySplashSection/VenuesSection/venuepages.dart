@@ -146,7 +146,7 @@ class _VenuePagesState extends State<VenuePages> {
               bottom: 10,
               child: Container(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
                   color: AppColor.primaryColor(context).withValues(alpha: 0.92),
                   borderRadius: BorderRadius.circular(20),
@@ -761,7 +761,7 @@ class _VenuePagesState extends State<VenuePages> {
                                 ),
                                 SizedBox(width: size.width * 2 / 100),
                                 Text(
-                                  timing,
+                                  _overnightTiming(timing),
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontFamily: AppFont.fontFamily,
@@ -1367,4 +1367,11 @@ class _VenuePagesState extends State<VenuePages> {
         id: _str(widget.venueId),
         sharedEventData: sharedVenueData,
       );
+}
+String _overnightTiming(String t) {
+  final m = RegExp(r'^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$').firstMatch(t.trim());
+  if (m == null) return t;
+  final a = int.parse(m.group(1)!) * 60 + int.parse(m.group(2)!);
+  final b = int.parse(m.group(3)!) * 60 + int.parse(m.group(4)!);
+  return b < a ? '$t (ends next day)' : t;
 }
