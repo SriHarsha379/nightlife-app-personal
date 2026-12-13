@@ -413,13 +413,25 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
         appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0, leading: BackButton(color: AppColor.secondryColor(context))), // iPhones have no back button
         backgroundColor: AppColor.primaryColor(context),
         body: Center(
-          child: Text(
-            'Failed to load event details',
-            style: TextStyle(
-              color: AppColor.secondryColor(context),
-              fontSize: 16,
-              fontFamily: AppFont.fontFamily,
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Failed to load event details',
+                style: TextStyle(
+                  color: AppColor.secondryColor(context),
+                  fontSize: 16,
+                  fontFamily: AppFont.fontFamily,
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextButton(
+                onPressed: () => context
+                    .read<EventDetailsController>()
+                    .fetchEventData(context, widget.eventId.toString()),
+                child: const Text('Retry'),
+              ),
+            ],
           ),
         ),
       );
