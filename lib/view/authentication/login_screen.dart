@@ -42,6 +42,7 @@ class _LoginScreenState extends State<LoginScreen>
   late Animation<Offset>   _overlaySlideAnimation;
 
   String _privacyPolicyUrl = '';
+  String _termsUrl = '';
 
   @override
   void initState() {
@@ -92,6 +93,9 @@ class _LoginScreenState extends State<LoginScreen>
       for (var item in data) {
         if (item['content_type'] == 1) {
           if (mounted) setState(() => _privacyPolicyUrl = item['content_url']);
+        }
+        if (item['content_type'] == 2) {
+          if (mounted) setState(() => _termsUrl = item['content_url']);
         }
       }
     });
@@ -478,32 +482,80 @@ class _LoginScreenState extends State<LoginScreen>
 
                         SizedBox(height: size.height * 0.02),
 
-                        // Privacy policy
-                        GestureDetector(
-                          onTap: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => ContentScreen(
-                                contenttype: _privacyPolicyUrl,
-                                header:
+                        // Legal links
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: size.width * 0.1),
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                '${AppLanguage.bySigningupStatementText[language]} ',
+                                style: TextStyle(
+                                  color: AppColor.secondryColor(context).withValues(alpha: 0.7),
+                                  fontFamily: AppFont.fontFamily,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => ContentScreen(
+                                      contenttype: _termsUrl,
+                                      header: AppLanguage.termsConditionText[language],
+                                    ),
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 8),
+                                  child: Text(
+                                    AppLanguage.termsConditionText[language],
+                                    style: TextStyle(
+                                      color: AppColor.secondryColor(context),
+                                      fontFamily: AppFont.fontFamily,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                ' & ',
+                                style: TextStyle(
+                                  color: AppColor.secondryColor(context).withValues(alpha: 0.7),
+                                  fontFamily: AppFont.fontFamily,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => ContentScreen(
+                                      contenttype: _privacyPolicyUrl,
+                                      header: AppLanguage.privacypoliciesText[language],
+                                    ),
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 8),
+                                  child: Text(
                                     AppLanguage.privacypoliciesText[language],
+                                    style: TextStyle(
+                                      color: AppColor.secondryColor(context),
+                                      fontFamily: AppFont.fontFamily,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: size.width * 0.1),
-                            child: Text(
-                              '${AppLanguage.bySigningupStatementText[language]} ${AppLanguage.userAgreementStatementText[language]}',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: AppColor.secondryColor(context)
-                                    .withValues(alpha: 0.5),
-                                fontWeight: FontWeight.w400,
-                                fontFamily: AppFont.fontFamily,
-                                fontSize: 11,
-                              ),
-                            ),
+                            ],
                           ),
                         ),
                       ],
