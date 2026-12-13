@@ -453,19 +453,6 @@ class _OtpVerifyState extends State<OtpVerify> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context),
-                              child: const Text(
-                                'Change number',
-                                style: TextStyle(
-                                  color: AppColor.buttonColor,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  decoration: TextDecoration.underline,
-                                  decorationColor: AppColor.buttonColor,
-                                ),
-                              ),
-                            ),
                           ],
                         ),
                       ),
