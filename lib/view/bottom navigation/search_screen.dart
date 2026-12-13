@@ -1255,6 +1255,8 @@ class _SearchScreenState extends State<SearchScreen> {
                             },
                             child: SingleChildScrollView(
                               controller: _searchScrollController,
+                              padding: EdgeInsets.only(
+                                  bottom: MediaQuery.of(context).size.height * 14 / 100),
                               physics: const AlwaysScrollableScrollPhysics(),
                               child: Column(
                                 children: [
