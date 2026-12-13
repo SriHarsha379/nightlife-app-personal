@@ -1103,12 +1103,17 @@ class HomeWidget {
                           children: [
                             Padding(
                               padding: const EdgeInsets.all(6.0),
-                              child: GestureDetector(
-                                onTap: () {
-                                  _showHeartBurst(context);
-                                  onHeartTap();
-                                },
-                                child: Image.asset(AppImage.heart),
+                              child: Semantics(
+                                button: true,
+                                label: 'Like',
+                                child: GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: () {
+                                    _showHeartBurst(context);
+                                    onHeartTap();
+                                  },
+                                  child: Image.asset(AppImage.heart),
+                                ),
                               ),
                             ),
                             SizedBox(
@@ -1116,9 +1121,14 @@ class HomeWidget {
                             ),
                             Padding(
                               padding: const EdgeInsets.all(6.0),
-                              child: GestureDetector(
-                                onTap: onMessageTap,
-                                child: Image.asset(AppImage.messageIcon),
+                              child: Semantics(
+                                button: true,
+                                label: 'Send invite',
+                                child: GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: onMessageTap,
+                                  child: Image.asset(AppImage.messageIcon),
+                                ),
                               ),
                             ),
                           ],
@@ -1670,12 +1680,17 @@ class HomeWidget {
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(6.0),
-                            child: GestureDetector(
-                              onTap: () {
-                                _showHeartBurst(context);
-                                onHeartTap();
-                              },
-                              child: Image.asset(AppImage.heart),
+                            child: Semantics(
+                              button: true,
+                              label: 'Like',
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () {
+                                  _showHeartBurst(context);
+                                  onHeartTap();
+                                },
+                                child: Image.asset(AppImage.heart),
+                              ),
                             ),
                           ),
                           SizedBox(
@@ -1683,9 +1698,14 @@ class HomeWidget {
                           ),
                           Padding(
                             padding: const EdgeInsets.all(6.0),
-                            child: GestureDetector(
-                              onTap: onShareTap,
-                              child: Image.asset(AppImage.messageIcon),
+                            child: Semantics(
+                              button: true,
+                              label: 'Share',
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: onShareTap,
+                                child: Image.asset(AppImage.messageIcon),
+                              ),
                             ),
                           ),
                         ],
@@ -2194,12 +2214,17 @@ class HomeWidget {
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(6.0),
-                            child: GestureDetector(
-                              onTap: () {
-                                _showHeartBurst(context);
-                                onHeartTap();
-                              },
-                              child: Image.asset(AppImage.heart),
+                            child: Semantics(
+                              button: true,
+                              label: 'Like',
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () {
+                                  _showHeartBurst(context);
+                                  onHeartTap();
+                                },
+                                child: Image.asset(AppImage.heart),
+                              ),
                             ),
                           ),
                           SizedBox(
@@ -2207,9 +2232,14 @@ class HomeWidget {
                           ),
                           Padding(
                             padding: const EdgeInsets.all(6.0),
-                            child: GestureDetector(
-                              onTap: onShareTap,
-                              child: Image.asset(AppImage.messageIcon),
+                            child: Semantics(
+                              button: true,
+                              label: 'Share',
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: onShareTap,
+                                child: Image.asset(AppImage.messageIcon),
+                              ),
                             ),
                           ),
                         ],
