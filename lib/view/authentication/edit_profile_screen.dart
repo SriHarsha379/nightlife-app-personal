@@ -201,7 +201,10 @@ class _EditProfileState extends State<EditProfile> {
     }
   }
 
+  bool _isUpdating = false;
+
   Future<void> _updateProfile() async {
+    if (_isUpdating) return;
     final firstName = NameFormatter.capitalizeWords(firstNameController.text);
     final lastName = NameFormatter.capitalizeWords(lastNameController.text);
 
@@ -244,6 +247,8 @@ class _EditProfileState extends State<EditProfile> {
 
     final combinedName = '$firstName $lastName'.trim();
 
+    _isUpdating = true;
+    try {
     await Provider.of<PostApiProvider>(context, listen: false).editProfileApi(
       context,
       firstNameController.text.trim(),
@@ -259,6 +264,9 @@ class _EditProfileState extends State<EditProfile> {
       selectedCityId ?? '',
       _selectedProfileImage,
     );
+    } finally {
+      _isUpdating = false;
+    }
 
     if (!mounted) return;
     final userController = Provider.of<UserController>(context, listen: false);

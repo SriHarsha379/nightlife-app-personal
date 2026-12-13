@@ -3019,7 +3019,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                 children: [
                                                   Semantics(button: true, label: 'Send message', child: GestureDetector(behavior: HitTestBehavior.opaque, 
                                                     onTap: _sendMessage,
-                                                    child: Padding(padding: const EdgeInsets.all(4), child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(11), child: Image.asset(
                                                         AppImage.shareImg,
                                                         height: size.width *
                                                             6 /
@@ -3031,12 +3031,9 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                             .secondryColor(
                                                             context)),
                                                   ))),
-                                                  SizedBox(
-                                                      width:
-                                                      size.width * 1 / 100),
                                                   Semantics(button: true, label: 'Voice to text', child: GestureDetector(behavior: HitTestBehavior.opaque, 
                                                     onTap: _toggleSpeechToText,
-                                                    child: Padding(padding: const EdgeInsets.all(4), child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(11), child: Image.asset(
                                                         AppImage.microphone,
                                                         height: size.width *
                                                             6 /
@@ -3051,9 +3048,6 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                             .secondryColor(
                                                             context)),
                                                   ))),
-                                                  SizedBox(
-                                                      width:
-                                                      size.width * 2 / 100),
                                                   Semantics(button: true, label: 'Attach', child: GestureDetector(behavior: HitTestBehavior.opaque, 
                                                     onTap: () async {
                                                       _dismissComposerKeyboard();
@@ -3070,7 +3064,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                         false;
                                                       });
                                                     },
-                                                    child: Padding(padding: const EdgeInsets.all(4), child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(11), child: Image.asset(
                                                         AppImage.plusIcon,
                                                         height: size.width *
                                                             6 /
