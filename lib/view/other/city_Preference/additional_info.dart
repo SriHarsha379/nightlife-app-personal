@@ -708,6 +708,13 @@ class _AdditionalInfoScreenState extends State<AdditionalInfoScreen> {
                                       : AppColor.textFieldColor(context),
                                   filled: true,
                                   counterText: '',
+                                  suffixIcon: Padding(
+                                    padding: const EdgeInsets.only(right: 16),
+                                    child: Icon(
+                                      Icons.chevron_right_rounded,
+                                      color: AppColor.hinttextcolor(context),
+                                    ),
+                                  ),
                                   hintText:
                                   AppLanguage.yourHobbiesText[language],
                                   hintStyle:
