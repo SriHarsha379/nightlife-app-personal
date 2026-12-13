@@ -3592,13 +3592,14 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
     if (!mounted) return;
     if (response != null && response['success'] == true) {
       TopNotification.success(context, response['message'][language]);
-      await _loadRelationStatusIfNeeded(force: true);
+      if (!mounted) return;
+      Navigator.of(context).pop();
       return;
     }
 
-    // ScaffoldMessenger.of(context).showSnackBar(
-    //   const SnackBar(content: Text('Failed to unmatch user.')),
-    // );
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Failed to unmatch user.')),
+    );
   }
 
   Future<void> _handleBlockUser() async {
