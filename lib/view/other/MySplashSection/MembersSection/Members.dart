@@ -815,7 +815,7 @@ class _splashMembersState extends State<splashMembers> {
                                           ),
                                           const SizedBox(height: 16),
                                           Text(
-                                            'No matches yet',
+                                            'No connections yet',
                                             style: TextStyle(
                                               color: AppColor.secondryColor(context),
                                               fontFamily: AppFont.fontFamily,
