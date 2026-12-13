@@ -3017,9 +3017,9 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                 mainAxisAlignment:
                                                 MainAxisAlignment.end,
                                                 children: [
-                                                  GestureDetector(
+                                                  Semantics(button: true, label: 'Send message', child: GestureDetector(behavior: HitTestBehavior.opaque, 
                                                     onTap: _sendMessage,
-                                                    child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(8), child: Image.asset(
                                                         AppImage.shareImg,
                                                         height: size.width *
                                                             6 /
@@ -3030,13 +3030,13 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                         color: AppColor
                                                             .secondryColor(
                                                             context)),
-                                                  ),
+                                                  ))),
                                                   SizedBox(
                                                       width:
                                                       size.width * 1 / 100),
-                                                  GestureDetector(
+                                                  Semantics(button: true, label: 'Voice to text', child: GestureDetector(behavior: HitTestBehavior.opaque, 
                                                     onTap: _toggleSpeechToText,
-                                                    child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(8), child: Image.asset(
                                                         AppImage.microphone,
                                                         height: size.width *
                                                             6 /
@@ -3050,11 +3050,11 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                             : AppColor
                                                             .secondryColor(
                                                             context)),
-                                                  ),
+                                                  ))),
                                                   SizedBox(
                                                       width:
                                                       size.width * 2 / 100),
-                                                  GestureDetector(
+                                                  Semantics(button: true, label: 'Attach', child: GestureDetector(behavior: HitTestBehavior.opaque, 
                                                     onTap: () async {
                                                       _dismissComposerKeyboard();
                                                       setState(() {
@@ -3070,7 +3070,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                         false;
                                                       });
                                                     },
-                                                    child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(8), child: Image.asset(
                                                         AppImage.plusIcon,
                                                         height: size.width *
                                                             6 /
@@ -3081,7 +3081,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                         color: AppColor
                                                             .secondryColor(
                                                             context)),
-                                                  ),
+                                                  ))),
                                                   SizedBox(
                                                       width:
                                                       size.width * 3 / 100),
