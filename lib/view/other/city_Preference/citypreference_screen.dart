@@ -306,6 +306,15 @@ class _CityPreferenceState extends State<CityPreference> {
 
                       print("✅ Preferred Cities Data: $preferredCities");
 
+                      if (preferredCities.isNotEmpty) {
+                        SnackBarToastMessage.info(
+                          context,
+                          preferredCities.length == 1
+                              ? 'City saved with a ${preferredCities.first['radius']} km radius'
+                              : '${preferredCities.length} cities saved',
+                        );
+                      }
+
                       // ✅ Navigate to AdditionalInfo with city data
                       Navigator.push(
                         context,
