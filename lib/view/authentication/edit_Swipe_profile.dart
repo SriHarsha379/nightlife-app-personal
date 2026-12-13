@@ -178,7 +178,7 @@ class _EditSwipeProfileState extends State<EditSwipeProfile> {
                     child: Container(
                       width: MediaQuery.of(context).size.width * 90 / 100,
                       child: Text(
-                          "Turn on to make these details visible to members. Turn off to keep them hidden.",
+                          "Turn on to make these details visible to members. Turn off to keep them hidden. Changes save instantly.",
                           style: TextStyle(
                               color: AppColor.secondryColor(context),
                               fontFamily: AppFont.fontFamily,
