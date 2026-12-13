@@ -3019,7 +3019,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                 children: [
                                                   Semantics(button: true, label: 'Send message', child: GestureDetector(behavior: HitTestBehavior.opaque, 
                                                     onTap: _sendMessage,
-                                                    child: Padding(padding: const EdgeInsets.all(8), child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(4), child: Image.asset(
                                                         AppImage.shareImg,
                                                         height: size.width *
                                                             6 /
@@ -3036,7 +3036,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                       size.width * 1 / 100),
                                                   Semantics(button: true, label: 'Voice to text', child: GestureDetector(behavior: HitTestBehavior.opaque, 
                                                     onTap: _toggleSpeechToText,
-                                                    child: Padding(padding: const EdgeInsets.all(8), child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(4), child: Image.asset(
                                                         AppImage.microphone,
                                                         height: size.width *
                                                             6 /
@@ -3070,7 +3070,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                         false;
                                                       });
                                                     },
-                                                    child: Padding(padding: const EdgeInsets.all(8), child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(4), child: Image.asset(
                                                         AppImage.plusIcon,
                                                         height: size.width *
                                                             6 /
@@ -3084,7 +3084,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                   ))),
                                                   SizedBox(
                                                       width:
-                                                      size.width * 3 / 100),
+                                                      size.width * 5 / 100),
                                                 ],
                                               ),
                                             ),
@@ -3149,7 +3149,10 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
       context: context,
       builder: (BuildContext context) {
         return StatefulBuilder(builder: (context, setStateBottomSheet) {
-          return Container(
+          return GestureDetector(
+           behavior: HitTestBehavior.opaque,
+           onTap: () => Navigator.pop(context),
+           child: Container(
             height: MediaQuery.of(context).size.height * 100 / 100,
             width: MediaQuery.of(context).size.width * 100 / 100,
             padding: EdgeInsets.only(
@@ -3160,7 +3163,9 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Container(
+                GestureDetector(
+                 onTap: () {},
+                 child: Container(
                   width: MediaQuery.of(context).size.width * 48 / 100,
                   height: MediaQuery.of(context).size.height * 18 / 100,
                   decoration: BoxDecoration(
@@ -3314,10 +3319,10 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                       ),
                     ],
                   ),
-                ),
+                )),
               ],
             ),
-          );
+          ));
         });
       },
     );
