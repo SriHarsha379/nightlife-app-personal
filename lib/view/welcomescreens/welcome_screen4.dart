@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:night_life/animation/purple_screen.dart';
 import 'package:night_life/view/authentication/signup.dart';
+import 'package:night_life/view/authentication/login_screen.dart';
 import 'package:night_life/utilities/page_transition.dart';
 
 import '../../utilities/app_button.dart';
@@ -117,7 +118,8 @@ class _WelcomeScreen4State extends State<WelcomeScreen4>
                       padding: EdgeInsets.only(
                         bottom: MediaQuery.of(context).padding.bottom + 16,
                       ),
-                      child: Column(
+                      child: SingleChildScrollView(
+                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           SizedBox(height: h * 0.09),
@@ -201,6 +203,7 @@ class _WelcomeScreen4State extends State<WelcomeScreen4>
                           ),
                           SizedBox(height: h * 0.03),
                         ],
+                      ),
                       ),
                     ),
                   ),

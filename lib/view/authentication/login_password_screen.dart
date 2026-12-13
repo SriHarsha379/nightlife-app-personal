@@ -45,7 +45,6 @@ class _LoginPasswordScreenState extends State<LoginPasswordScreen> {
     final success = await apiProvider.loginUserApiCall(
         context, widget.identifier, passwordController.text);
     if (success) {
-      emailController.clear();
       passwordController.clear();
     }
   }

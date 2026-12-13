@@ -442,6 +442,17 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
 
                           const SizedBox(height: 28),
 
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4, bottom: 12),
+                            child: Text(
+                              'All fields are required except Height and Referral Code.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColor.hinttextcolor(context),
+                                fontFamily: AppFont.fontFamily,
+                              ),
+                            ),
+                          ),
                           // ✅ All fields use AppTextField — labels always visible
                           AppTextField(
                             controller: _firstNameController,
