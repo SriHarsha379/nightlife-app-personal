@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utilities/app_text_field.dart';
 import 'package:night_life/animation/purple_screen.dart';
 import 'package:night_life/view/authentication/login_screen.dart';
 import 'package:night_life/utilities/page_transition.dart';
@@ -172,15 +173,28 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                       ),
                       SizedBox(
                         width: MediaQuery.of(context).size.width * 85 / 100,
-                        height: MediaQuery.of(context).size.height * 6 / 100,
-                        child: CustomPasswordField(
-                          controller: newPasswordTextController,
-                          hintText: AppLanguage.enterpassword[language],
-                          maxLength: AppConstant.passwordMaxLength,
-                          fillColor: AppColor.otpboxColor(context),
-                          textColor: Colors.black,
-                          borderColor: AppColor.transparentColor,
-                          iconColor: AppColor.primaryColor(context),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppTextField(
+                              controller: newPasswordTextController,
+                              label: 'New password',
+                              hint: AppLanguage.enterpassword[language],
+                              maxLength: AppConstant.passwordMaxLength,
+                              isPassword: true,
+                            ),
+                            const SizedBox(height: 6),
+                            Padding(
+                              padding: const EdgeInsets.only(left: 4),
+                              child: Text(
+                                'Must contain uppercase, lowercase, number and symbol',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.white.withValues(alpha: 0.8),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                       SizedBox(
@@ -188,15 +202,12 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                       ),
                       SizedBox(
                         width: MediaQuery.of(context).size.width * 85 / 100,
-                        height: MediaQuery.of(context).size.height * 6 / 100,
-                        child: CustomPasswordField(
+                        child: AppTextField(
                           controller: confirmPasswordTextEditingController,
-                          hintText: AppLanguage.confirmPassword[language],
+                          label: 'Confirm password',
+                          hint: AppLanguage.confirmPassword[language],
                           maxLength: AppConstant.passwordMaxLength,
-                          fillColor: AppColor.otpboxColor(context),
-                          textColor: Colors.black,
-                          borderColor: AppColor.transparentColor,
-                          iconColor: AppColor.primaryColor(context),
+                          isPassword: true,
                         ),
                       ),
                       SizedBox(
