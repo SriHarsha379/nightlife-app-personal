@@ -3415,7 +3415,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                   await _showConfirmActionDialog(
                                     title: 'Report User',
                                     message:
-                                    'Are you sure you want to report this user?',
+                                    'Report this user to the Hii team for review? You will no longer see the Report option for them.',
                                     confirmText: 'Report',
                                   );
                                   if (shouldReport != true) return;
@@ -3672,6 +3672,10 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
         _reportStatus = true;
       });
       await _loadRelationStatusIfNeeded(force: true);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Report sent. Our team will review it.')),
+      );
       return;
     }
 
