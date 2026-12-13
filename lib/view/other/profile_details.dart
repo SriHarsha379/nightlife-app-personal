@@ -58,11 +58,38 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
 
   bool get _isSocialSignup => widget.screen == "social";
 
+  int get _requiredTotal => _isSocialSignup ? 7 : 9;
+
+  int get _requiredDone {
+    int d = 0;
+    for (final c in [
+      _firstNameController, _lastNameController, _usernameController,
+      _emailController, _dobController, _cityController,
+    ]) {
+      if (c.text.trim().isNotEmpty) d++;
+    }
+    if (selectedGender != null && selectedGender!.isNotEmpty) d++;
+    if (!_isSocialSignup) {
+      if (_passwordController.text.isNotEmpty) d++;
+      if (_confirmPwController.text.isNotEmpty) d++;
+    }
+    return d;
+  }
+
+  void _refresh() { if (mounted) setState(() {}); }
+
   @override
   void initState() {
     super.initState();
     _mobileController.text = widget.mobile ?? '';
     _referController.text  = widget.refercode ?? '';
+    for (final c in [
+      _firstNameController, _lastNameController, _usernameController,
+      _emailController, _passwordController, _confirmPwController,
+      _dobController, _cityController,
+    ]) {
+      c.addListener(_refresh);
+    }
 
     if (_isSocialSignup && widget.socialUser != null) {
       _firstNameController.text =
@@ -442,6 +469,33 @@ class _ProfileDetailsScreenState extends State<ProfileDetailsScreen> {
 
                           const SizedBox(height: 28),
 
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4, right: 4, bottom: 12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '$_requiredDone of $_requiredTotal required fields done',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColor.secondryColor(context),
+                                    fontFamily: AppFont.fontFamily,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: LinearProgressIndicator(
+                                    value: _requiredDone / _requiredTotal,
+                                    minHeight: 6,
+                                    backgroundColor: AppColor.secondryColor(context).withValues(alpha: 0.12),
+                                    valueColor: const AlwaysStoppedAnimation<Color>(AppColor.pinkColor),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                           Padding(
                             padding: const EdgeInsets.only(left: 4, bottom: 12),
                             child: Text(
