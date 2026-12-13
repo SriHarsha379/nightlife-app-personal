@@ -3253,6 +3253,25 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                           height: MediaQuery.of(context).size.height * 1 / 100),
                       InkWell(
                         onTap: () async {
+                          final ok = await showDialog<bool>(
+                            context: context,
+                            builder: (dCtx) => AlertDialog(
+                              title: const Text('Share your location?'),
+                              content: const Text(
+                                  'Your current location will be sent in this chat.'),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(dCtx, false),
+                                  child: const Text('Cancel'),
+                                ),
+                                TextButton(
+                                  onPressed: () => Navigator.pop(dCtx, true),
+                                  child: const Text('Share'),
+                                ),
+                              ],
+                            ),
+                          );
+                          if (ok != true) return;
                           final sent = await _shareCurrentLocation();
                           if (sent && mounted) {
                             Navigator.pop(context);
