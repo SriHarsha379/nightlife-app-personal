@@ -1122,9 +1122,9 @@ class _VenuePagesState extends State<VenuePages> {
                                                       ? "No booking fee"
                                                       : "Booking token fee",
                                                   style: TextStyle(
-                                                    fontSize: 10,
+                                                    fontSize: 12,
                                                     fontFamily: AppFont.fontFamily,
-                                                    color: Colors.white.withValues(alpha: 0.6),
+                                                    color: Colors.white.withValues(alpha: 0.8),
                                                   ),
                                                 ),
                                               ],
