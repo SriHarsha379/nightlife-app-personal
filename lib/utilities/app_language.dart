@@ -657,7 +657,7 @@ class AppLanguage {
   static const heightOptionalText = ["Height (Optional)"];
   static const additionalInfoText = ["Additional Info"];
   static const bioOptionalText = ["Enter your Bio"];
-  static const yourInstagramProfileText = ["e.g. @yourname"];
+  static const yourInstagramProfileText = ["e.g. @yourname (shown on your profile)"];
   static const yourSpotifyaccountText = ["Your Spotify account"];
   static const yourSnapchataccountText = ["Your Snapchat account"];
   static const pickUpgenreText = [

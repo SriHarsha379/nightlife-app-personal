@@ -1090,7 +1090,7 @@ class HomeWidget {
                     child: Center(
                       child: Container(
                         width: 40,
-                        height: 130,
+                        height: 190,
                         decoration: BoxDecoration(
                           color: const Color(0xff341941).withValues(alpha: .6),
                           borderRadius: const BorderRadius.only(
@@ -1101,6 +1101,22 @@ class HomeWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+                            Padding(
+                              padding: const EdgeInsets.all(6.0),
+                              child: Semantics(
+                                button: true,
+                                label: 'Pass',
+                                child: GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: onRejectTap,
+                                  child: const Icon(Icons.close_rounded,
+                                      color: Colors.white, size: 28),
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: MediaQuery.of(context).size.height * 1 / 100,
+                            ),
                             Padding(
                               padding: const EdgeInsets.all(6.0),
                               child: Semantics(
@@ -1667,7 +1683,7 @@ class HomeWidget {
                   child: Center(
                     child: Container(
                       width: 40,
-                      height: 130,
+                      height: 190,
                       decoration: BoxDecoration(
                         color: const Color(0xff341941).withValues(alpha: .6),
                         borderRadius: const BorderRadius.only(
@@ -1679,6 +1695,22 @@ class HomeWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Padding(
+                              padding: const EdgeInsets.all(6.0),
+                              child: Semantics(
+                                button: true,
+                                label: 'Pass',
+                                child: GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: onRejectTap,
+                                  child: const Icon(Icons.close_rounded,
+                                      color: Colors.white, size: 28),
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: MediaQuery.of(context).size.height * 1 / 100,
+                            ),
+                            Padding(
                             padding: const EdgeInsets.all(6.0),
                             child: Semantics(
                               button: true,
@@ -2201,7 +2233,7 @@ class HomeWidget {
                   child: Center(
                     child: Container(
                       width: 40,
-                      height: 130,
+                      height: 190,
                       decoration: BoxDecoration(
                         color: const Color(0xff341941).withValues(alpha: .6),
                         borderRadius: const BorderRadius.only(
@@ -2213,6 +2245,22 @@ class HomeWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Padding(
+                              padding: const EdgeInsets.all(6.0),
+                              child: Semantics(
+                                button: true,
+                                label: 'Pass',
+                                child: GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: onRejectTap,
+                                  child: const Icon(Icons.close_rounded,
+                                      color: Colors.white, size: 28),
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: MediaQuery.of(context).size.height * 1 / 100,
+                            ),
+                            Padding(
                             padding: const EdgeInsets.all(6.0),
                             child: Semantics(
                               button: true,
