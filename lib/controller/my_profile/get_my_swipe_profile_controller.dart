@@ -81,20 +81,21 @@ class GetMySwipeProfileController with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updateProfileVisibility(
+  Future<bool> updateProfileVisibility(
     BuildContext context, {
     required String key,
     required bool value,
   }) async {
     final token = AppConstant.token;
     if (token.isEmpty) {
-      return;
+      return false;
     }
 
+    final previous = _visibility[key];
     _visibility[key] = value;
     notifyListeners();
 
-    await postJsonData(
+    final res = await postJsonData(
       'user/update_profile_visibility',
       {
         'key': key,
@@ -105,5 +106,16 @@ class GetMySwipeProfileController with ChangeNotifier {
         'authorization': 'Bearer $token',
       },
     );
+    final failed = res == null || res['success'] == false;
+    if (failed) {
+      if (previous != null) {
+        _visibility[key] = previous;
+      } else {
+        _visibility.remove(key);
+      }
+      notifyListeners();
+      return false;
+    }
+    return true;
   }
 }

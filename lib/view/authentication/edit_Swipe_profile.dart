@@ -90,11 +90,19 @@ class _EditSwipeProfileState extends State<EditSwipeProfile> {
     });
     final controller =
         Provider.of<GetMySwipeProfileController>(context, listen: false);
-    await controller.updateProfileVisibility(
+    final ok = await controller.updateProfileVisibility(
       context,
       key: key,
       value: value,
     );
+    if (!ok && mounted) {
+      setState(() {
+        _visibility[key] = !value;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Couldn't save. Please try again.")),
+      );
+    }
   }
 
   @override
