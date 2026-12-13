@@ -519,7 +519,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final venues = context.read<SearchFilterController>().venueMapItems;
     if (venues.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No venues with a location to show yet.')),
+        const SnackBar(content: Text('No venues have a map location yet. Showing the list instead.')),
       );
       return;
     }
