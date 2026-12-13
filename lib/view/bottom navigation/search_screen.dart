@@ -1888,7 +1888,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                                           width:
                                                           size.width * 0.41,
                                                           height:
-                                                          32,
+                                                          44,
                                                           decoration:
                                                           BoxDecoration(
                                                             color: Colors.white,
@@ -1994,7 +1994,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                                             SizedBox(height: 8),
                                                             Container(
                                                               width: size.width * 0.41,
-                                                              height: 32,
+                                                              height: 44,
                                                               decoration: BoxDecoration(
                                                                 color: Colors.white,
                                                                 borderRadius: BorderRadius.circular(8),
@@ -2537,7 +2537,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                                             SizedBox(height: 8),
                                                             Container(
                                                               width: size.width * 0.41,
-                                                              height: 32,
+                                                              height: 44,
                                                               decoration: BoxDecoration(
                                                                 color: Colors.white,
                                                                 borderRadius: BorderRadius.circular(8),
@@ -2631,7 +2631,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                                               SizedBox(height: 8),
                                                               Container(
                                                                 width: size.width * 0.41,
-                                                                height: 32,
+                                                                height: 44,
                                                                 decoration: BoxDecoration(
                                                                   color: Colors.white,
                                                                   borderRadius: BorderRadius.circular(8),
