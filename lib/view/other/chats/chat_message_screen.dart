@@ -3413,7 +3413,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                   await _showConfirmActionDialog(
                                     title: 'Unmatch',
                                     message:
-                                    'Unmatching will delete this conversation and remove the connection. You can still see each other on the feed.',
+                                    'Unmatching removes the connection. You can still see each other on the feed.',
                                     confirmText: 'Unmatch',
                                   );
                                   if (shouldUnmatch != true) return;
@@ -3598,6 +3598,8 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
     if (response != null && response['success'] == true) {
       TopNotification.success(context, response['message'][language]);
       if (!mounted) return;
+      Provider.of<UserChatSocketProvider>(context, listen: false)
+          .resetConversationListState();
       Navigator.of(context).pop();
       return;
     }
