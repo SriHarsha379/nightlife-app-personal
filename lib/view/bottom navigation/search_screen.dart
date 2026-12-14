@@ -2714,6 +2714,12 @@ class _SearchScreenState extends State<SearchScreen> {
       radius: result.radiusKm,
     );
 
+    if (result.cityId.isNotEmpty) {
+      context
+          .read<HomeController>()
+          .setSelectedCity(context, result.cityId, result.cityName);
+    }
+
     setState(() {
       selectedCityId = result.cityId;
       cityName = result.cityName;
