@@ -205,7 +205,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           Container(
                             width: MediaQuery.of(context).size.width * 90 / 100,
                             child: Text(
-                              AppLanguage.eventsText[language],
+                              '${AppLanguage.eventsText[language]} · ${selectedDay.day}/${selectedDay.month}/${selectedDay.year}',
                               style: TextStyle(
                                   fontFamily: AppFont.fontFamily,
                                   fontSize: 20,

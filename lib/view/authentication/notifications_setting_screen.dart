@@ -89,6 +89,17 @@ class _NotificationSettingScreenState extends State<NotificationSettingScreen> {
                 child: Column(
                   children: [
                     SizedBox(height: size.height * 1 / 100),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 17.0),
+                      child: Text(
+                        'These switches control which alerts Hii sends. Phone notifications must also be allowed in your device settings.',
+                        style: TextStyle(
+                            fontFamily: AppFont.fontFamily,
+                            fontSize: 13,
+                            color: AppColor.secondryColor(context)
+                                .withValues(alpha: 0.7)),
+                      ),
+                    ),
                     SizedBox(height: size.height * 2 / 100),
                     Align(
                       alignment: Alignment.centerLeft,

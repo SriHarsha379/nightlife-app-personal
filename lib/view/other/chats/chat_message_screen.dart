@@ -3019,7 +3019,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                 children: [
                                                   Semantics(button: true, label: 'Send message', child: GestureDetector(behavior: HitTestBehavior.opaque, 
                                                     onTap: _sendMessage,
-                                                    child: Padding(padding: const EdgeInsets.all(11), child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(13), child: Image.asset(
                                                         AppImage.shareImg,
                                                         height: size.width *
                                                             6 /
@@ -3033,7 +3033,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                   ))),
                                                   Semantics(button: true, label: 'Voice to text', child: GestureDetector(behavior: HitTestBehavior.opaque, 
                                                     onTap: _toggleSpeechToText,
-                                                    child: Padding(padding: const EdgeInsets.all(11), child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(13), child: Image.asset(
                                                         AppImage.microphone,
                                                         height: size.width *
                                                             6 /
@@ -3064,7 +3064,7 @@ class _ChatMessageScreenState extends State<ChatMessageScreen>
                                                         false;
                                                       });
                                                     },
-                                                    child: Padding(padding: const EdgeInsets.all(11), child: Image.asset(
+                                                    child: Padding(padding: const EdgeInsets.all(13), child: Image.asset(
                                                         AppImage.plusIcon,
                                                         height: size.width *
                                                             6 /

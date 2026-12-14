@@ -462,6 +462,18 @@ class _AdditionalInfoScreenState extends State<AdditionalInfoScreen> {
                                   onTap: () {},
                                 ),
                               ),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 20, top: 6),
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    'Your Instagram username is shown on your profile.',
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        color: AppColor.hinttextcolor(context)),
+                                  ),
+                                ),
+                              ),
                               SizedBox(
                                 height: MediaQuery.of(context).size.height *
                                     2 /
