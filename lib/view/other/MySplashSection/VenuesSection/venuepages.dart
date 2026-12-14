@@ -954,7 +954,8 @@ class _VenuePagesState extends State<VenuePages> {
                                 trimCollapsedText: 'Read More',
                                 trimExpandedText: ' Read Less',
                                 style: TextStyle(
-                                  fontSize: 15,
+                                  fontSize: 16,
+                                  height: 1.4,
                                   fontFamily: AppFont.fontFamily,
                                   fontWeight: FontWeight.normal,
                                   color: AppColor.greyLightColor(context),

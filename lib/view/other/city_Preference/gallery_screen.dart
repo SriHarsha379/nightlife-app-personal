@@ -447,15 +447,8 @@ class _GalleryScreenState extends State<GalleryScreen> {
         color: AppColor.transparentColor,
         borderRadius: BorderRadius.circular(21),
         border: Border.all(
-          color: AppColor.pinkColor,
+          color: AppColor.pinkColor.withValues(alpha: 0.3),
           width: 1,
-        ),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(21),
-        child: Image.asset(
-          AppImage.rectangleIcon,
-          fit: BoxFit.cover,
         ),
       ),
     );
