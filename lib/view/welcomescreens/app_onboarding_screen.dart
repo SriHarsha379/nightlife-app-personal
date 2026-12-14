@@ -27,33 +27,33 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
 
   final List<_OnboardingSlideData> _slides = const [
     _OnboardingSlideData(
-      title: 'Connect with people who vibe like you',
+      title: 'Meet people who vibe like you',
       description:
-      'Chat, connect, and meet people at the clubs and events you love.',
+      'Chat and connect at the clubs and events you love.',
       imageAsset: AppImage.chatWelcomescreenIcon,
       accentIcon: Icons.people_alt_rounded,
       highlights: [
         'Match with like-minded people',
-        'Start chats instantly',
+        'Start chatting instantly',
         'Build your nightlife circle',
       ],
     ),
     _OnboardingSlideData(
-      title: 'Find the hottest events near you',
+      title: 'Find events near you',
       description:
-      'Discover trending parties, gigs, and open mics happening around your city.',
+      'Parties, gigs and open mics in your city.',
       imageAsset: AppImage.micWelcomscreenIcon,
       accentIcon: Icons.celebration_rounded,
       highlights: [
-        'Explore curated event picks',
-        'See what is trending nearby',
-        'Plan your next night out quickly',
+        'Explore curated picks',
+        'See what is trending',
+        'Plan your night out',
       ],
     ),
     _OnboardingSlideData(
-      title: 'Discover spaces that define your vibe',
+      title: 'Discover places you will love',
       description:
-      'From cozy lounges to high-energy clubs, explore the best places in one app.',
+      'Lounges to clubs, all in one app.',
       imageAsset: AppImage.locationwelcomeScreenIcon,
       accentIcon: Icons.location_city_rounded,
       highlights: [
