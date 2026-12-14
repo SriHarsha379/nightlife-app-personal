@@ -657,17 +657,18 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Widget _memberTile(BuildContext context, Map<String, String> m, Size size) {
     final subtitle = (m['location'] ?? '').isNotEmpty ? m['location']! : (m['distance'] ?? '');
-    return GestureDetector(
-      onTap: () => _openMember(context, m),
-      child: Container(
-        width: size.width * 90 / 100,
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: AppColor.secondryColor(context).withValues(alpha: 0.06),
+    return Container(
+      width: size.width * 90 / 100,
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: AppColor.secondryColor(context).withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
           borderRadius: BorderRadius.circular(14),
-        ),
-        child: Row(
+          onTap: () => _openMember(context, m),
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Row(
           children: [
             _memberPhoto(m['image'] ?? '', 48, 48, BorderRadius.circular(24)),
             const SizedBox(width: 12),
@@ -699,7 +700,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ],
         ),
       ),
-    );
+    )));
   }
 
   Widget _buildSectionLoader() {
