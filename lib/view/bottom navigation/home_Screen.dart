@@ -125,7 +125,7 @@ class _HomeState extends State<Home> {
   Timer? _adAutoSwipeTimer;
   String? _activeAdKey;
   double _adProgress = 0.0;
-  int _adSecondsRemaining = 5;
+  int _adSecondsRemaining = 10;
   bool _isAdPlaybackPaused = false;
 
   /// Counts every non-ad card swipe since the home screen was loaded.
@@ -405,7 +405,7 @@ class _HomeState extends State<Home> {
         _activeAdKey != null || _adProgress != 0.0 || _adSecondsRemaining != 5;
     _activeAdKey = null;
     _adProgress = 0.0;
-    _adSecondsRemaining = 5;
+    _adSecondsRemaining = 10;
     _isAdPlaybackPaused = false;
 
     if (shouldRebuild && hadState && mounted) {
@@ -450,14 +450,14 @@ class _HomeState extends State<Home> {
     _resetAdPlayback(shouldRebuild: false);
     _activeAdKey = adKey;
     _adProgress = 0.0;
-    _adSecondsRemaining = 5;
+    _adSecondsRemaining = 10;
     _isAdPlaybackPaused = false;
 
     if (mounted) {
       setState(() {});
     }
 
-    const totalDuration = Duration(seconds: 5);
+    const totalDuration = Duration(seconds: 10);
     const tickDuration = Duration(milliseconds: 100);
     int elapsedMs = 0;
 
@@ -476,7 +476,7 @@ class _HomeState extends State<Home> {
       }
       setState(() {
         _adProgress = progress;
-        _adSecondsRemaining = secondsLeft.clamp(0, 5).toInt();
+        _adSecondsRemaining = secondsLeft.clamp(0, 10).toInt();
       });
       if (progress >= 1.0) {
         timer.cancel();
