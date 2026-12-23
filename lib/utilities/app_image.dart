@@ -327,6 +327,7 @@ class AppImage {
   // static const newGif = "./assets/icons/newgif.gif";
   // static const newGif = "./assets/icons/newSplash.gif";
   static const newGif = "./assets/icons/newsplashgif.gif";
+  static const splashVideo = "./assets/icons/splash_mp4.mp4";
 
   static const locationwelcomeScreenIcon =
       "./assets/icons/8c1df6b2-8a50-4ec6-a401-87ddbab10939.png";

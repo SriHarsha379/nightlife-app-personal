@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:video_player/video_player.dart';
 import 'package:night_life/view/authentication/login_screen.dart';
 import 'package:night_life/view/welcomescreens/app_onboarding_screen.dart';
 import 'package:night_life/utilities/page_transition.dart';
@@ -36,6 +37,13 @@ class Splash extends StatefulWidget {
 class _SplashState extends State<Splash> {
   // Guard: ensures navigation only happens once, even if async tasks overlap.
   bool _hasNavigated = false;
+
+  // FIXED: splash now plays a real video instead of the old GIF. The
+  // controller's own duration drives how long we wait before navigating
+  // away, so it stays correctly timed even if the video length changes
+  // later — no more hardcoded milliseconds tied to one specific asset.
+  late final VideoPlayerController _videoController;
+  late final Future<void> _videoInitFuture;
 
   bool _isTokenExpired(String token) {
     return SessionManager.isTokenExpired(token);
@@ -125,18 +133,33 @@ class _SplashState extends State<Splash> {
   @override
   void initState() {
     super.initState();
+    _videoController = VideoPlayerController.asset(AppImage.splashVideo);
+    _videoInitFuture = _videoController.initialize().then((_) {
+      if (!mounted) return;
+      setState(() {});
+      _videoController.play();
+    });
     _checkLoginStatus();
   }
 
+  @override
+  void dispose() {
+    _videoController.dispose();
+    super.dispose();
+  }
+
   Future<void> _checkLoginStatus() async {
-    // "Initial loading of logo to be slower – so the animation is seen."
-    // The splash GIF (assets/icons/newsplashgif.gif) runs ~1.87s (28
-    // frames), but this delay was only 1s — so on fast paths (e.g. no
-    // cached session) the auth check could finish and navigate away
-    // before the animation had played out, cutting it off mid-loop.
-    // 2.2s comfortably covers the full animation plus a small buffer so
-    // the last frame settles before we navigate.
-    await Future.delayed(const Duration(milliseconds: 2200));
+    // Was a hardcoded 2.2s delay, timed to match the old GIF's exact
+    // runtime. Now waits for the real splash video to finish loading and
+    // playing out, so the delay always matches whatever video is actually
+    // bundled, instead of a number tied to a specific old animation.
+    await _videoInitFuture;
+    final videoDuration = _videoController.value.duration;
+    await Future.delayed(
+      videoDuration > Duration.zero
+          ? videoDuration
+          : const Duration(milliseconds: 2200),
+    );
 
     if (!mounted) return;
 
@@ -328,11 +351,17 @@ class _SplashState extends State<Splash> {
       body: SizedBox(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,
-        child: Image.asset(
-          AppImage.newGif,
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.of(context).size.height,
-          fit: BoxFit.cover,
+        child: ClipRect(
+          child: _videoController.value.isInitialized
+              ? FittedBox(
+                  fit: BoxFit.cover,
+                  child: SizedBox(
+                    width: _videoController.value.size.width,
+                    height: _videoController.value.size.height,
+                    child: VideoPlayer(_videoController),
+                  ),
+                )
+              : Container(color: AppColor.transparentColor),
         ),
       ),
     );
