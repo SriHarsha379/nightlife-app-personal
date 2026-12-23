@@ -1520,7 +1520,80 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
                                             .getEventDetails['tickets'] ??
                                             {};
                                         if (ticketDetails.isEmpty) {
-                                          return SizedBox();
+                                          // FIXED: this always hid the entire
+                                          // ticket card, including its ticket
+                                          // button, whenever no priced ticket
+                                          // tiers were set up — even if the
+                                          // admin had set a ticketing_link.
+                                          // That's a separate, simpler case:
+                                          // just a link to buy tickets
+                                          // elsewhere, with no in-app pricing
+                                          // to show. Falls back to a plain
+                                          // button for that instead of
+                                          // showing nothing at all.
+                                          if (ticketingLink.isEmpty) {
+                                            return const SizedBox();
+                                          }
+                                          return Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 20, vertical: 12),
+                                            child: GestureDetector(
+                                              onTap: () async {
+                                                if (isEnded) {
+                                                  SnackBarToastMessage.info(
+                                                      context,
+                                                      "This event has ended");
+                                                  return;
+                                                }
+                                                final uri =
+                                                    Uri.tryParse(ticketingLink);
+                                                if (uri != null) {
+                                                  await launchUrl(uri,
+                                                      mode: LaunchMode
+                                                          .externalApplication);
+                                                }
+                                              },
+                                              child: Container(
+                                                width: double.infinity,
+                                                height: 56,
+                                                decoration: BoxDecoration(
+                                                  color: isEnded
+                                                      ? AppColor.buttonColor
+                                                          .withValues(alpha: 0.3)
+                                                      : AppColor.buttonColor,
+                                                  borderRadius:
+                                                      BorderRadius.circular(28),
+                                                ),
+                                                alignment: Alignment.center,
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  mainAxisSize: MainAxisSize.min,
+                                                  children: [
+                                                    const Icon(
+                                                        Icons
+                                                            .confirmation_number_outlined,
+                                                        color: Colors.white,
+                                                        size: 20),
+                                                    const SizedBox(width: 8),
+                                                    Text(
+                                                      isEnded
+                                                          ? "Event Ended"
+                                                          : "Get Tickets",
+                                                      style: TextStyle(
+                                                        color: Colors.white,
+                                                        fontFamily:
+                                                            AppFont.fontFamily,
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.w700,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          );
                                         }
                                         String endDate =
                                             ticketDetails['end_date'] ?? '';
