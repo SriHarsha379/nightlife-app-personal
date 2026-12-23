@@ -327,7 +327,12 @@ class AppImage {
   // static const newGif = "./assets/icons/newgif.gif";
   // static const newGif = "./assets/icons/newSplash.gif";
   static const newGif = "./assets/icons/newsplashgif.gif";
-  static const splashVideo = "./assets/icons/splash_mp4.mp4";
+  // FIXED: video_player's asset loader reads this path literally
+  // (unlike Image.asset, which tolerates/normalizes a leading "./") — the
+  // "./" prefix used elsewhere in this file for images produced an
+  // invalid native asset key here, causing a FileNotFoundException on
+  // Android (flutter_assets/./assets/icons/splash_mp4.mp4).
+  static const splashVideo = "assets/icons/splash_mp4.mp4";
 
   static const locationwelcomeScreenIcon =
       "./assets/icons/8c1df6b2-8a50-4ec6-a401-87ddbab10939.png";
