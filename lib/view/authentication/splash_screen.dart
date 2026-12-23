@@ -351,17 +351,36 @@ class _SplashState extends State<Splash> {
       body: SizedBox(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,
-        child: ClipRect(
-          child: _videoController.value.isInitialized
-              ? FittedBox(
-                  fit: BoxFit.cover,
-                  child: SizedBox(
-                    width: _videoController.value.size.width,
-                    height: _videoController.value.size.height,
-                    child: VideoPlayer(_videoController),
-                  ),
-                )
-              : Container(color: AppColor.transparentColor),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // FIXED: on hardware that can't decode this video (confirmed
+            // on a budget Android device — the chip flagged the format as
+            // exceeding its capabilities), the player silently produced
+            // no visible frames at all for the whole splash duration,
+            // leaving a blank black screen instead of anything branded.
+            // This logo sits behind the video as a safety net — visible
+            // the moment the video fails to render, invisible (fully
+            // covered) the moment it succeeds.
+            Center(
+              child: Image.asset(
+                AppImage.hiilogo,
+                width: MediaQuery.of(context).size.width * 0.4,
+              ),
+            ),
+            ClipRect(
+              child: _videoController.value.isInitialized
+                  ? FittedBox(
+                      fit: BoxFit.cover,
+                      child: SizedBox(
+                        width: _videoController.value.size.width,
+                        height: _videoController.value.size.height,
+                        child: VideoPlayer(_videoController),
+                      ),
+                    )
+                  : const SizedBox(),
+            ),
+          ],
         ),
       ),
     );
