@@ -132,7 +132,7 @@ class _FriendsListState extends State<FriendsList> {
                                   MediaQuery.of(context).size.height * 15 / 100,
                               child: Image.asset(
                                 AppImage.hiilogo,
-                                color: AppColor.primaryColor(context),
+                                color: AppColor.hiiLogoColor(context),
                               ),
                             ),
                           ),

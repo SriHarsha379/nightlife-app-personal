@@ -685,7 +685,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                 height: size.height * 14 / 100,
                                 child: Image.asset(
                                   AppImage.hiilogo,
-                                  color: AppColor.secondryColor(context),
+                                  color: AppColor.hiiLogoColor(context),
                                   width: size.width * 10 / 100,
                                 ),
                               ),

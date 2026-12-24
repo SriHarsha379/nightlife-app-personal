@@ -1338,9 +1338,7 @@ class _HomeState extends State<Home> {
                               MediaQuery.of(context).size.height * 14 / 100,
                               child: Image.asset(
                                 AppImage.hiilogo,
-                                color: isDark
-                                    ? AppColor.darkTextColor
-                                    : AppColor.richBlackColor,
+                                color: AppColor.hiiLogoColor(context),
                                 width: MediaQuery.of(context).size.width *
                                     10 /
                                     100,

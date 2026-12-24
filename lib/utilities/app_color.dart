@@ -5,6 +5,19 @@ class AppColor {
   // THEME-AWARE COLORS - These change based on dark/light mode
   // ============================================================================
 
+  // FIXED: the Hii logo (AppImage.hiilogo) was being tinted with generic
+  // theme colours at its three call sites — secondryColor, darkTextColor/
+  // richBlackColor, and (worst) primaryColor, which returns black in dark
+  // mode and near-white in light mode, making the logo nearly invisible
+  // against its own background on that screen. The brand guide is explicit
+  // that the logo is always one flat colour: Moonlight white on a dark
+  // background, Hii Purple on a light one — never an arbitrary theme tint.
+  static Color hiiLogoColor(BuildContext context) {
+    return Theme.of(context).brightness == Brightness.dark
+        ? const Color(0xFFF6F1F8) // Moonlight
+        : const Color(0xFF582E88); // Hii Purple
+  }
+
   static Color primaryColor(BuildContext context) {
     return Theme.of(context).brightness == Brightness.dark
         ? Colors.black
