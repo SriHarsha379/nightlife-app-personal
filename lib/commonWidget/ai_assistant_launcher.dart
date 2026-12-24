@@ -11,7 +11,8 @@ import '../utilities/app_config_provider.dart';
 import '../utilities/app_font.dart';
 import '../view/other/MySplashSection/EventSection/Liked/Liked_event_details.dart';
 import '../view/other/MySplashSection/VenuesSection/venuepages.dart';
-import 'owl_mascot.dart';
+import 'owl_mascot.dart' show OwlMood;
+import 'companion_badge.dart';
 
 /// Floating owl button (Home): the DJ owl peeking into a neon ring with a
 /// soft pulsing glow. Presses in on tap; shows music notes while a reply is
@@ -60,7 +61,7 @@ class _AiAssistantLauncherState extends State<AiAssistantLauncher> {
           scale: _pressed ? 0.9 : 1.0,
           duration: const Duration(milliseconds: 120),
           curve: Curves.easeOut,
-          child: OwlBadge(
+          child: CompanionBadge(
             size: 66,
             glow: true,
             mood: busy ? OwlMood.thinking : OwlMood.idle,
@@ -218,7 +219,7 @@ class _OwlChatViewState extends State<OwlChatView> {
             )
           else
             const SizedBox(width: 8),
-          OwlBadge(size: 44, mood: mood),
+          CompanionBadge(size: 44, mood: mood),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -281,7 +282,7 @@ class _OwlChatViewState extends State<OwlChatView> {
                   ]),
                 ),
               ),
-              OwlMascot(size: 128, mood: mood == OwlMood.idle ? OwlMood.idle : mood),
+              CompanionMascot(size: 128, mood: mood == OwlMood.idle ? OwlMood.idle : mood),
             ],
           ),
           const SizedBox(height: 8),
@@ -366,7 +367,7 @@ class _OwlChatViewState extends State<OwlChatView> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              OwlBadge(
+              CompanionBadge(
                 size: 30,
                 ring: false,
                 animate: isLast && m.isStreaming,
