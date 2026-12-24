@@ -1519,7 +1519,26 @@ class _LikedEventDetailState extends State<LikedEventDetail> {
                                         dynamic ticketDetails = controller
                                             .getEventDetails['tickets'] ??
                                             {};
-                                        if (ticketDetails.isEmpty) {
+                                        // FIXED (round 2): the backend's
+                                        // getEventDetail always returns a
+                                        // populated 'tickets' object (with
+                                        // currency, dates, etc.) even when
+                                        // no priced ticket tiers exist for
+                                        // the event — only min_price itself
+                                        // is null in that case. The earlier
+                                        // ticketDetails.isEmpty check could
+                                        // therefore never actually be true,
+                                        // so this card kept rendering with a
+                                        // blank "₹" and no number instead of
+                                        // ever falling back to the simpler
+                                        // link-only button below.
+                                        final hasRealPrice =
+                                            ticketDetails['min_price'] != null &&
+                                            ticketDetails['min_price']
+                                                .toString()
+                                                .trim()
+                                                .isNotEmpty;
+                                        if (!hasRealPrice) {
                                           // FIXED: this always hid the entire
                                           // ticket card, including its ticket
                                           // button, whenever no priced ticket
