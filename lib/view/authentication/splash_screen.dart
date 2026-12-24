@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
@@ -44,6 +45,15 @@ class _SplashState extends State<Splash> {
   // later — no more hardcoded milliseconds tied to one specific asset.
   late final VideoPlayerController _videoController;
   late final Future<void> _videoInitFuture;
+
+  // FIXED: the logo backdrop used to render unconditionally from the very
+  // first frame, so on devices where the video initializes quickly it
+  // still showed briefly before the video popped in on top — reading as
+  // two things flashing in sequence rather than one smooth intro. Now it
+  // only appears if the video genuinely hasn't initialized within a short
+  // grace period (slow devices, or ones that can't decode it at all).
+  bool _showFallbackLogo = false;
+  Timer? _fallbackLogoTimer;
 
   bool _isTokenExpired(String token) {
     return SessionManager.isTokenExpired(token);
@@ -134,16 +144,28 @@ class _SplashState extends State<Splash> {
   void initState() {
     super.initState();
     _videoController = VideoPlayerController.asset(AppImage.splashVideo);
+    _fallbackLogoTimer = Timer(const Duration(milliseconds: 600), () {
+      if (!mounted) return;
+      if (!_videoController.value.isInitialized) {
+        setState(() => _showFallbackLogo = true);
+      }
+    });
     _videoInitFuture = _videoController.initialize().then((_) {
       if (!mounted) return;
-      setState(() {});
+      _fallbackLogoTimer?.cancel();
+      setState(() => _showFallbackLogo = false);
       _videoController.play();
+    }).catchError((_) {
+      if (!mounted) return;
+      _fallbackLogoTimer?.cancel();
+      setState(() => _showFallbackLogo = true);
     });
     _checkLoginStatus();
   }
 
   @override
   void dispose() {
+    _fallbackLogoTimer?.cancel();
     _videoController.dispose();
     super.dispose();
   }
@@ -362,12 +384,13 @@ class _SplashState extends State<Splash> {
             // This logo sits behind the video as a safety net — visible
             // the moment the video fails to render, invisible (fully
             // covered) the moment it succeeds.
-            Center(
-              child: Image.asset(
-                AppImage.hiilogo,
-                width: MediaQuery.of(context).size.width * 0.4,
+            if (_showFallbackLogo)
+              Center(
+                child: Image.asset(
+                  AppImage.hiilogo,
+                  width: MediaQuery.of(context).size.width * 0.4,
+                ),
               ),
-            ),
             ClipRect(
               child: _videoController.value.isInitialized
                   ? FittedBox(
