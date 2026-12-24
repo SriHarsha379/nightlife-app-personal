@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
@@ -46,14 +45,16 @@ class _SplashState extends State<Splash> {
   late final VideoPlayerController _videoController;
   late final Future<void> _videoInitFuture;
 
-  // FIXED: the logo backdrop used to render unconditionally from the very
-  // first frame, so on devices where the video initializes quickly it
-  // still showed briefly before the video popped in on top — reading as
-  // two things flashing in sequence rather than one smooth intro. Now it
-  // only appears if the video genuinely hasn't initialized within a short
-  // grace period (slow devices, or ones that can't decode it at all).
-  bool _showFallbackLogo = false;
-  Timer? _fallbackLogoTimer;
+  // FIXED (round 2): the logo now stays visible underneath for the whole
+  // splash, so there's no blank gap while the video is still loading. Once
+  // the video is ready, it fades in on top over the logo instead of
+  // popping in abruptly — no flash, no gap, on any device. _videoReady
+  // gates whether the video layer exists in the tree at all (it can't be
+  // built before the controller initializes); _videoVisible is flipped a
+  // frame later so AnimatedOpacity has an actual 0→1 transition to
+  // animate, rather than appearing already at full opacity.
+  bool _videoReady = false;
+  bool _videoVisible = false;
 
   bool _isTokenExpired(String token) {
     return SessionManager.isTokenExpired(token);
@@ -144,28 +145,25 @@ class _SplashState extends State<Splash> {
   void initState() {
     super.initState();
     _videoController = VideoPlayerController.asset(AppImage.splashVideo);
-    _fallbackLogoTimer = Timer(const Duration(milliseconds: 600), () {
+    _videoInitFuture = _videoController.initialize().then((_) async {
       if (!mounted) return;
-      if (!_videoController.value.isInitialized) {
-        setState(() => _showFallbackLogo = true);
-      }
-    });
-    _videoInitFuture = _videoController.initialize().then((_) {
+      setState(() => _videoReady = true);
+      // Let the video layer enter the tree at opacity 0 first, then flip
+      // it visible on the next frame — this is what gives AnimatedOpacity
+      // an actual transition to animate instead of appearing pre-faded-in.
+      await Future.delayed(const Duration(milliseconds: 16));
       if (!mounted) return;
-      _fallbackLogoTimer?.cancel();
-      setState(() => _showFallbackLogo = false);
+      setState(() => _videoVisible = true);
       _videoController.play();
     }).catchError((_) {
-      if (!mounted) return;
-      _fallbackLogoTimer?.cancel();
-      setState(() => _showFallbackLogo = true);
+      // Video failed to initialize — _videoReady stays false, so the logo
+      // underneath simply remains the whole splash, nothing else to do.
     });
     _checkLoginStatus();
   }
 
   @override
   void dispose() {
-    _fallbackLogoTimer?.cancel();
     _videoController.dispose();
     super.dispose();
   }
@@ -381,28 +379,33 @@ class _SplashState extends State<Splash> {
             // exceeding its capabilities), the player silently produced
             // no visible frames at all for the whole splash duration,
             // leaving a blank black screen instead of anything branded.
-            // This logo sits behind the video as a safety net — visible
-            // the moment the video fails to render, invisible (fully
-            // covered) the moment it succeeds.
-            if (_showFallbackLogo)
-              Center(
-                child: Image.asset(
-                  AppImage.hiilogo,
-                  width: MediaQuery.of(context).size.width * 0.4,
+            // This logo is always underneath as a safety net — visible
+            // immediately (no load-time gap), then smoothly covered by
+            // the video fading in on top rather than popping in abruptly,
+            // so there's no visible "flash" between the two on devices
+            // where the video does play.
+            Center(
+              child: Image.asset(
+                AppImage.hiilogo,
+                width: MediaQuery.of(context).size.width * 0.4,
+              ),
+            ),
+            if (_videoReady)
+              AnimatedOpacity(
+                opacity: _videoVisible ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 350),
+                curve: Curves.easeIn,
+                child: ClipRect(
+                  child: FittedBox(
+                    fit: BoxFit.cover,
+                    child: SizedBox(
+                      width: _videoController.value.size.width,
+                      height: _videoController.value.size.height,
+                      child: VideoPlayer(_videoController),
+                    ),
+                  ),
                 ),
               ),
-            ClipRect(
-              child: _videoController.value.isInitialized
-                  ? FittedBox(
-                      fit: BoxFit.cover,
-                      child: SizedBox(
-                        width: _videoController.value.size.width,
-                        height: _videoController.value.size.height,
-                        child: VideoPlayer(_videoController),
-                      ),
-                    )
-                  : const SizedBox(),
-            ),
           ],
         ),
       ),
