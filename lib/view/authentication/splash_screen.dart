@@ -1,7 +1,8 @@
+import 'dart:async';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:video_player/video_player.dart';
+import 'package:lottie/lottie.dart';
 import 'package:night_life/view/authentication/login_screen.dart';
 import 'package:night_life/view/welcomescreens/app_onboarding_screen.dart';
 import 'package:night_life/utilities/page_transition.dart';
@@ -13,10 +14,8 @@ import '../../view/other/city_Preference/citypreference_screen.dart';
 import '../../view/other/city_Preference/music_genres.dart';
 import '../../view/other/city_Preference/stay_connected_otp_verification.dart';
 import '../../view/other/city_Preference/stay_connected_screen.dart';
-import '../../utilities/app_color.dart';
 import '../../utilities/app_constant.dart';
 import '../../utilities/app_footer.dart';
-import '../../utilities/app_image.dart';
 import '../../utilities/auth_session_service.dart';
 import '../../utilities/session_manager.dart';
 import '../../provider/common_sharedpreferences.dart';
@@ -34,27 +33,29 @@ class Splash extends StatefulWidget {
   _SplashState createState() => _SplashState();
 }
 
-class _SplashState extends State<Splash> {
+class _SplashState extends State<Splash> with TickerProviderStateMixin {
   // Guard: ensures navigation only happens once, even if async tasks overlap.
   bool _hasNavigated = false;
 
-  // FIXED: splash now plays a real video instead of the old GIF. The
-  // controller's own duration drives how long we wait before navigating
-  // away, so it stays correctly timed even if the video length changes
-  // later — no more hardcoded milliseconds tied to one specific asset.
-  late final VideoPlayerController _videoController;
-  late final Future<void> _videoInitFuture;
+  // FIXED (round 3): replaced our hand-made splash video with Hii's official
+  // launch animation (brand deliverable from CHLEAR) — a Lottie file so it
+  // plays identically on every device, with no hardware-decoder compatibility
+  // issues like the earlier video had. "First open" is the fuller 2.4s
+  // animation shown once on a person's very first launch; "Every open" is
+  // the quicker 1.4s cut used on every return visit after that. Persisted
+  // via CacheHelper so the distinction survives app restarts.
+  static const String _hasLaunchedKey = 'hii_has_launched';
+  static const Color _night = Color(0xFF080409);
 
-  // FIXED (round 2): the logo now stays visible underneath for the whole
-  // splash, so there's no blank gap while the video is still loading. Once
-  // the video is ready, it fades in on top over the logo instead of
-  // popping in abruptly — no flash, no gap, on any device. _videoReady
-  // gates whether the video layer exists in the tree at all (it can't be
-  // built before the controller initializes); _videoVisible is flipped a
-  // frame later so AnimatedOpacity has an actual 0→1 transition to
-  // animate, rather than appearing already at full opacity.
-  bool _videoReady = false;
-  bool _videoVisible = false;
+  String? _lottieAsset;
+  late final AnimationController _controller;
+  final Completer<void> _animationDoneCompleter = Completer<void>();
+  bool _animationDone = false;
+
+  // Safety net: if the Lottie file somehow fails to report back (corrupt
+  // asset, unexpected player state), don't block the app forever — fall
+  // through after a short wait, same spirit as the reduced-motion timing.
+  Timer? _safetyTimer;
 
   bool _isTokenExpired(String token) {
     return SessionManager.isTokenExpired(token);
@@ -144,42 +145,58 @@ class _SplashState extends State<Splash> {
   @override
   void initState() {
     super.initState();
-    _videoController = VideoPlayerController.asset(AppImage.splashVideo);
-    _videoInitFuture = _videoController.initialize().then((_) async {
-      if (!mounted) return;
-      setState(() => _videoReady = true);
-      // Let the video layer enter the tree at opacity 0 first, then flip
-      // it visible on the next frame — this is what gives AnimatedOpacity
-      // an actual transition to animate instead of appearing pre-faded-in.
-      await Future.delayed(const Duration(milliseconds: 16));
-      if (!mounted) return;
-      setState(() => _videoVisible = true);
-      _videoController.play();
-    }).catchError((_) {
-      // Video failed to initialize — _videoReady stays false, so the logo
-      // underneath simply remains the whole splash, nothing else to do.
-    });
+    _controller = AnimationController(vsync: this);
+    _resolveLaunchAnimation();
     _checkLoginStatus();
+  }
+
+  Future<void> _resolveLaunchAnimation() async {
+    final hasLaunchedBefore =
+        await CacheHelper.get(_hasLaunchedKey) == 'true';
+    if (!hasLaunchedBefore) {
+      await CacheHelper.save(_hasLaunchedKey, 'true');
+    }
+    if (!mounted) return;
+    setState(() {
+      _lottieAsset = hasLaunchedBefore
+          ? 'assets/hii/hii-launch-dark.json'
+          : 'assets/hii/hii-launch-first-dark.json';
+    });
+    // Safety net — see field comment above.
+    _safetyTimer = Timer(const Duration(seconds: 4), _completeAnimation);
+  }
+
+  void _onLottieLoaded(LottieComposition composition) {
+    _controller.duration = composition.duration;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      // Reduced motion: hold the last frame as a still instead of playing.
+      _controller.value = 1;
+      Future.delayed(const Duration(milliseconds: 400), _completeAnimation);
+    } else {
+      _controller.forward().whenComplete(_completeAnimation);
+    }
+  }
+
+  void _completeAnimation() {
+    _safetyTimer?.cancel();
+    if (!_animationDoneCompleter.isCompleted) {
+      _animationDoneCompleter.complete();
+    }
+    if (mounted) setState(() => _animationDone = true);
   }
 
   @override
   void dispose() {
-    _videoController.dispose();
+    _safetyTimer?.cancel();
+    _controller.dispose();
     super.dispose();
   }
 
   Future<void> _checkLoginStatus() async {
-    // Was a hardcoded 2.2s delay, timed to match the old GIF's exact
-    // runtime. Now waits for the real splash video to finish loading and
-    // playing out, so the delay always matches whatever video is actually
-    // bundled, instead of a number tied to a specific old animation.
-    await _videoInitFuture;
-    final videoDuration = _videoController.value.duration;
-    await Future.delayed(
-      videoDuration > Duration.zero
-          ? videoDuration
-          : const Duration(milliseconds: 2200),
-    );
+    // Waits for the launch animation to actually finish playing (or hold,
+    // under reduced motion) before deciding where to go — matches the
+    // brand spec's "exit time = the later of animation end and app ready".
+    await _animationDoneCompleter.future;
 
     if (!mounted) return;
 
@@ -362,51 +379,39 @@ class _SplashState extends State<Splash> {
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-        systemNavigationBarColor: AppColor.transparentColor,
+        systemNavigationBarColor: _night,
         systemNavigationBarIconBrightness: Brightness.light,
-        statusBarColor: AppColor.transparentColor,
+        statusBarColor: _night,
         statusBarIconBrightness: Brightness.light));
     return Scaffold(
-      backgroundColor: AppColor.transparentColor,
+      backgroundColor: _night,
       body: SizedBox(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            // FIXED: on hardware that can't decode this video (confirmed
-            // on a budget Android device — the chip flagged the format as
-            // exceeding its capabilities), the player silently produced
-            // no visible frames at all for the whole splash duration,
-            // leaving a blank black screen instead of anything branded.
-            // This logo is always underneath as a safety net — visible
-            // immediately (no load-time gap), then smoothly covered by
-            // the video fading in on top rather than popping in abruptly,
-            // so there's no visible "flash" between the two on devices
-            // where the video does play.
-            Center(
-              child: Image.asset(
-                AppImage.hiilogo,
-                width: MediaQuery.of(context).size.width * 0.4,
-              ),
-            ),
-            if (_videoReady)
-              AnimatedOpacity(
-                opacity: _videoVisible ? 1.0 : 0.0,
-                duration: const Duration(milliseconds: 350),
-                curve: Curves.easeIn,
-                child: ClipRect(
-                  child: FittedBox(
-                    fit: BoxFit.cover,
-                    child: SizedBox(
-                      width: _videoController.value.size.width,
-                      height: _videoController.value.size.height,
-                      child: VideoPlayer(_videoController),
-                    ),
-                  ),
+        child: AbsorbPointer(
+          // Nothing tappable during the launch animation, per the brand spec.
+          child: _lottieAsset == null
+              // Determining First-open vs Every-open reads local storage —
+              // near-instant, but the brand spec itself calls for a plain
+              // background colour (no logo, no icon) for this instant, so
+              // there is nothing else to show here.
+              ? const SizedBox.expand()
+              : Lottie.asset(
+                  _lottieAsset!,
+                  controller: _controller,
+                  onLoaded: _onLottieLoaded,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    // Asset failed to load for any reason — don't block
+                    // the app waiting on an animation that will never
+                    // report back.
+                    if (!_animationDone) {
+                      WidgetsBinding.instance
+                          .addPostFrameCallback((_) => _completeAnimation());
+                    }
+                    return const SizedBox.expand();
+                  },
                 ),
-              ),
-          ],
         ),
       ),
     );
