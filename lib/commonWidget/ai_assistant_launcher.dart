@@ -16,7 +16,7 @@ import 'companion_badge.dart';
 
 /// Floating owl button (Home): the DJ owl peeking into a neon ring with a
 /// soft pulsing glow. Presses in on tap; shows music notes while a reply is
-/// being worked on. Opens Hii Owl in a bottom sheet.
+/// being worked on. Opens Hii Companion in a bottom sheet.
 class AiAssistantLauncher extends StatefulWidget {
   const AiAssistantLauncher({super.key});
 
@@ -51,7 +51,7 @@ class _AiAssistantLauncherState extends State<AiAssistantLauncher> {
     final busy = context.select<AiAssistantProvider, bool>((p) => p.isSending);
     return Semantics(
       button: true,
-      label: 'Hii Owl assistant',
+      label: 'Hii Companion assistant',
       child: GestureDetector(
         onTapDown: (_) => setState(() => _pressed = true),
         onTapCancel: () => setState(() => _pressed = false),
@@ -72,7 +72,7 @@ class _AiAssistantLauncherState extends State<AiAssistantLauncher> {
   }
 }
 
-/// The Hii Owl chat - used inside the bottom sheet and full-screen (Chats tab).
+/// The Hii Companion chat - used inside the bottom sheet and full-screen (Chats tab).
 class OwlChatView extends StatefulWidget {
   /// Close (X) in the sheet, back arrow when full-screen.
   final VoidCallback? onClose;
@@ -226,7 +226,7 @@ class _OwlChatViewState extends State<OwlChatView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Hii Owl',
+                Text('Hii Companion',
                     style: TextStyle(
                         fontFamily: AppFont.fontFamily,
                         fontSize: 17,
@@ -295,7 +295,7 @@ class _OwlChatViewState extends State<OwlChatView> {
                   color: fg)),
           const SizedBox(height: 6),
           Text(
-            "I'm Hii Owl, your nightlife guide. Tell me the vibe and I'll find "
+            "I'm Hii Companion, your nightlife guide. Tell me the vibe and I'll find "
             'the spot, with distances, prices and deals.',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -443,7 +443,7 @@ class _OwlChatViewState extends State<OwlChatView> {
                 cursorColor: AppColor.pinkColor,
                 decoration: InputDecoration(
                   border: InputBorder.none,
-                  hintText: 'Ask Hii Owl…',
+                  hintText: 'Ask Hii Companion…',
                   hintStyle: TextStyle(fontFamily: AppFont.fontFamily, color: fg.withValues(alpha: 0.45)),
                 ),
               ),

@@ -889,7 +889,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                           PageTransition(
                             type: PageTransitionType.rightToLeftWithFade,
                             child: const AiCompanionChatScreen(
-                              personaName: 'Hii Owl',
+                              personaName: 'Hii Companion',
                               personaImage: AppImage.placeHolder2Icon,
                             ),
                             duration: const Duration(milliseconds: 500),
@@ -933,7 +933,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Hii Owl',
+                                    'Hii Companion',
                                     style: TextStyle(
                                       fontFamily: AppFont.fontFamily,
                                       fontWeight: FontWeight.w600,

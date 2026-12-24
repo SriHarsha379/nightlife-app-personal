@@ -53,7 +53,7 @@ class OwlCard {
   }
 }
 
-/// One turn in the Hii Owl conversation.
+/// One turn in the Hii Companion conversation.
 class AiAssistantMessage {
   final String role; // 'user' or 'assistant'
   String content;
@@ -74,7 +74,7 @@ class AiAssistantMessage {
   Map<String, dynamic> toJson() => {'role': role, 'content': content};
 }
 
-/// Shared state for Hii Owl - the floating owl on Home and the Chats-tab
+/// Shared state for Hii Companion - the floating owl on Home and the Chats-tab
 /// entry both use this one instance, so the conversation carries over.
 ///
 /// Replies stream in word by word from `chat/stream` (Server-Sent Events).
@@ -131,7 +131,7 @@ class AiAssistantProvider extends ChangeNotifier {
     }
     if (gen != _generation) return;
     if (!ok) {
-      _lastError = "Couldn't reach Hii Owl. Please try again.";
+      _lastError = "Couldn't reach Hii Companion. Please try again.";
       reply.content = "Sorry, I couldn't connect just now. Please try again. 🦉";
       reply.isError = true;
     }

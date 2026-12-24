@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-/// Hii Owl's moods: idle (blinks, floats), thinking (looks around, music
+/// Hii Companion's moods: idle (blinks, floats), thinking (looks around, music
 /// notes) and happy (smiling eyes - shown briefly when a reply lands).
 enum OwlMood { idle, thinking, happy }
 

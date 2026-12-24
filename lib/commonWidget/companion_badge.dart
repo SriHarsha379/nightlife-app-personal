@@ -9,7 +9,7 @@ import 'owl_mascot.dart' show OwlMood;
 /// mascot placeholder with the actual branded design, while keeping the
 /// exact same widget shape (size / mood / glow / ring / animate) so every
 /// call site only needed its class name swapped, not rewritten — the real
-/// conversation logic behind it (Hii Owl's chat, now just re-skinned)
+/// conversation logic behind it (Hii Companion's chat, now just re-skinned)
 /// is untouched.
 const Color _pink = Color(0xFFFF1CC0);
 
